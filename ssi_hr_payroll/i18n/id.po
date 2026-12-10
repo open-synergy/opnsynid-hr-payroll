@@ -1,0 +1,2080 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_hr_payroll
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: id\n"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__move_id
+msgid "# Accounting Entry"
+msgstr "No. Entri Akuntansi"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__name
+msgid "# Document"
+msgstr "No. Dokumen"
+
+#. module: ssi_hr_payroll
+#: code:addons/ssi_hr_payroll/models/hr_payslip_line.py:0
+#, python-format
+msgid "%s for %s"
+msgstr "%s untuk %s"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_salary_rule_view_form
+msgid "Accounting"
+msgstr "Akuntansi"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__accounting_method
+msgid "Accounting Method"
+msgstr "Metode Akuntansi"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__journal_id
+msgid "Accounting journal used for payslip entries of this type."
+msgstr "Jurnal akuntansi yang digunakan untuk entri slip gaji berjenis ini."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__journal_id
+msgid "Accounting journal used for this payslip entry."
+msgstr "Jurnal akuntansi yang digunakan untuk entri slip gaji ini."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__message_needaction
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__message_needaction
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__message_needaction
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__message_needaction
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__message_needaction
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__message_needaction
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__message_needaction
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__message_needaction
+msgid "Action Needed"
+msgstr "Perlu Tindakan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__active
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__active
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__active
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__active
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__active
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__active
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__active_approval_ids
+msgid "Active Approvals"
+msgstr "Persetujuan Aktif"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__active_approver_partner_ids
+msgid "Active Partners"
+msgstr "Mitra Aktif"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__active_approver_user_ids
+msgid "Active Users"
+msgstr "Pengguna Aktif"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__activity_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__activity_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__activity_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__activity_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__activity_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__activity_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__activity_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__activity_ids
+msgid "Activities"
+msgstr "Aktivitas"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__activity_exception_decoration
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekorasi Pengecualian Aktivitas"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__activity_state
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__activity_state
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__activity_state
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__activity_state
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__activity_state
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__activity_state
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__activity_state
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__activity_state
+msgid "Activity State"
+msgstr "Status Aktivitas"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__activity_type_icon
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikon Jenis Aktivitas"
+
+#. module: ssi_hr_payroll
+#: code:addons/ssi_hr_payroll/models/hr_payslip.py:0
+#, python-format
+msgid "Adjustment Entry"
+msgstr "Entri Penyesuaian"
+
+#. module: ssi_hr_payroll
+#: model:res.groups,name:ssi_hr_payroll.hr_payslip_all_group
+msgid "All"
+msgstr "Semua"
+
+#. module: ssi_hr_payroll
+#: model:res.groups,name:ssi_hr_payroll.hr_payslip_all_company_group
+msgid "All Company"
+msgstr "Seluruh Perusahaan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__rule_ids
+msgid "All Salary Rules"
+msgstr "Semua Aturan Gaji"
+
+#. module: ssi_hr_payroll
+#: model:res.groups,name:ssi_hr_payroll.hr_payslip_direct_all_subordinate_group
+msgid "All Subordinate"
+msgstr "Semua Bawahan"
+
+#. module: ssi_hr_payroll
+#: model:hr.salary_rule_category,name:ssi_hr_payroll.rule_categ_demo2
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_view_form
+msgid "Allowance"
+msgstr "Tunjangan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__allowance_ref_move_line_ids
+msgid "Allowance Ref Move Lines"
+msgstr "Baris Jurnal Referensi Tunjangan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__allowed_allowance_move_line_ids
+msgid "Allowed Allowance Move Lines"
+msgstr "Baris Jurnal Tunjangan yang Diizinkan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__allowed_analytic_account_ids
+msgid "Allowed Analytic Accounts"
+msgstr "Akun Analitik yang Diizinkan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__allowed_credit_usage_ids
+msgid "Allowed Credit Usages"
+msgstr "Penggunaan Kredit yang Diizinkan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__allowed_debit_usage_ids
+msgid "Allowed Debit Usages"
+msgstr "Penggunaan Debit yang Diizinkan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__allowed_deduction_move_line_ids
+msgid "Allowed Deduction Ref Move Lines"
+msgstr "Baris Jurnal Referensi Potongan yang Diizinkan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__allowed_employee_ids
+msgid "Allowed Employees"
+msgstr "Karyawan yang Diizinkan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__allowed_policy_template_ids
+msgid "Allowed Policy Templates"
+msgstr "Templat Kebijakan yang Diizinkan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input__amount
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input__amount
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_line__amount
+msgid "Amount"
+msgstr "Jumlah"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__amount_python
+msgid "Amount Python"
+msgstr "Jumlah Python"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__analytic_account_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__analytic_account_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_view_search
+msgid "Analytic Account"
+msgstr "Akun Analitik"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_type_view_form
+msgid "Analytic Account Configurator"
+msgstr "Konfigurator Akun Analitik"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__analytic_account_domain
+msgid "Analytic Account Domain"
+msgstr "Domain Akun Analitik"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__analytic_account_python_code
+msgid "Analytic Account Python Code"
+msgstr "Kode Python Akun Analitik"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__analytic_account_selection_method
+msgid "Analytic Account Selection Method"
+msgstr "Metode Pemilihan Akun Analitik"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__analytic_account_ids
+msgid "Analytic Accounts"
+msgstr "Akun Analitik"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__analytic_account_id
+msgid "Analytic account used for all journal items of this payslip."
+msgstr "Akun analitik yang digunakan untuk seluruh item jurnal slip gaji ini."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__analytic_account_id
+msgid ""
+"Analytic account used for journal items of payslip entries of this type."
+msgstr ""
+"Akun analitik yang digunakan untuk item jurnal pada entri slip gaji berjenis "
+"ini."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__allowed_analytic_account_ids
+msgid ""
+"Analytic accounts allowed on 'Analytic Account' as configured on the payslip "
+"type's M2O configurator."
+msgstr ""
+"Akun analitik yang diizinkan pada 'Akun Analitik' sesuai konfigurasi "
+"konfigurator M2O jenis slip gaji."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__analytic_account_ids
+msgid ""
+"Analytic accounts allowed on payslips of this type when 'Analytic Account "
+"Selection Method' is set to 'Manual'."
+msgstr ""
+"Akun analitik yang diizinkan pada slip gaji berjenis ini bila 'Metode "
+"Pemilihan Akun Analitik' diatur ke 'Manual'."
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_salary_rule_view_search
+msgid "Appear On Payslip"
+msgstr "Tampil di Slip Gaji"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__appear_on_payslip
+msgid "Appear on Payslip"
+msgstr "Tampil di Slip Gaji"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule__condition_python
+msgid ""
+"Applied this rule for calculation if condition is true. You can specify "
+"condition like basic > 1000."
+msgstr ""
+"Aturan ini diterapkan dalam perhitungan jika kondisi terpenuhi. Anda dapat "
+"menentukan kondisi seperti basic > 1000."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__approval_template_id
+msgid "Approval Configuration"
+msgstr "Konfigurasi Persetujuan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__approval_template_id
+msgid "Approval Template"
+msgstr "Templat Persetujuan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__approval_ids
+msgid "Approvals"
+msgstr "Persetujuan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__approve_ok
+msgid ""
+"Approve policy\n"
+"\n"
+"* If active user can see and execute 'Approve' button"
+msgstr ""
+"Kebijakan persetujuan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Setujui'"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__approved
+msgid "Approved"
+msgstr "Disetujui"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__message_attachment_count
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__message_attachment_count
+msgid "Attachment Count"
+msgstr "Jumlah Lampiran"
+
+#. module: ssi_hr_payroll
+#: model:hr.salary_rule,name:ssi_hr_payroll.salary_rule_demo1
+#: model:hr.salary_rule_category,name:ssi_hr_payroll.rule_categ_demo1
+#: model:hr.salary_structure,name:ssi_hr_payroll.hr_salary_structure_demo1
+msgid "Basic"
+msgstr "Dasar"
+
+#. module: ssi_hr_payroll
+#: model:hr.employee_input_type,name:ssi_hr_payroll.hr_employee_input_type_demo1
+#: model:hr.payslip_input_type,name:ssi_hr_payroll.hr_payslip_input_type_demo1
+msgid "Basic Salary"
+msgstr "Gaji Pokok"
+
+#. module: ssi_hr_payroll
+#: model:hr.payslip_type,name:ssi_hr_payroll.hr_payslip_type_demo2
+msgid "Bonus"
+msgstr "Bonus"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__approve_ok
+msgid "Can Approve"
+msgstr "Dapat Menyetujui"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__cancel_ok
+msgid "Can Cancel"
+msgstr "Dapat Membatalkan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__confirm_ok
+msgid "Can Confirm"
+msgstr "Dapat Mengonfirmasi"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__done_ok
+msgid "Can Finished"
+msgstr "Dapat Diselesaikan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__manual_number_ok
+msgid "Can Input Manual Document Number"
+msgstr "Dapat Memasukkan Nomor Dokumen Secara Manual"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__reject_ok
+msgid "Can Reject"
+msgstr "Dapat Menolak"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__restart_ok
+msgid "Can Restart"
+msgstr "Dapat Memulai Ulang"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__restart_approval_ok
+msgid "Can Restart Approval"
+msgstr "Dapat Memulai Ulang Persetujuan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__cancel_reason_id
+msgid "Cancel Reason"
+msgstr "Alasan Pembatalan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__cancel_ok
+msgid ""
+"Cancel policy\n"
+"\n"
+"* If active user can see and execute 'Cancel' button"
+msgstr ""
+"Kebijakan pembatalan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Batal'"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields.selection,name:ssi_hr_payroll.selection__hr_payslip__state__cancel
+msgid "Cancelled"
+msgstr "Dibatalkan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__category_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_salary_rule_view_search
+msgid "Category"
+msgstr "Kategori"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__child_ids
+msgid "Child Salary Rule"
+msgstr "Aturan Gaji Turunan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__child_ids
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_salary_rule_view_form
+msgid "Children"
+msgstr "Anak"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_salary_rule_category_view_form
+msgid "Childs"
+msgstr "Anak"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__code
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__code
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__code
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__code
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__code
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__code
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__code
+msgid "Code"
+msgstr "Kode"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__company_id
+#: model:res.groups,name:ssi_hr_payroll.hr_payslip_company_group
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_salary_rule_view_form
+msgid "Company Contribution"
+msgstr "Kontribusi Perusahaan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__company_partner_id
+msgid "Company Partner"
+msgstr "Mitra Perusahaan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__company_id
+msgid ""
+"Company that own the document\n"
+"\n"
+"* Automatically filled with user's company.\n"
+"  Default company can be changed"
+msgstr ""
+"Perusahaan pemilik dokumen\n"
+"\n"
+"* Terisi otomatis dengan perusahaan pengguna.\n"
+"  Perusahaan default dapat diubah"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_salary_rule_view_form
+msgid "Computation"
+msgstr "Perhitungan"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_view_form
+msgid "Compute Payslip"
+msgstr "Hitung Slip Gaji"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_view_form
+msgid "Compute Payslip. Are you sure?"
+msgstr "Hitung Slip Gaji. Apakah Anda yakin?"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_salary_rule_view_form
+msgid "Conditions"
+msgstr "Kondisi"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__confirm_ok
+msgid ""
+"Confirm policy\n"
+"\n"
+"* If active user can see and execute 'Confirm' button"
+msgstr ""
+"Kebijakan konfirmasi\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Konfirmasi'"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__accounting_method
+msgid ""
+"Controls where the journal entry is created. 'Journal at Payslip' (default): "
+"each payslip creates its own journal entry. 'Journal at Batch': the batch "
+"aggregates all payslip lines into a single entry."
+msgstr ""
+"Mengatur tempat entri jurnal dibuat. 'Jurnal di Slip Gaji' (default): setiap "
+"slip gaji membuat entri jurnalnya sendiri. 'Jurnal di Batch': batch "
+"menggabungkan seluruh baris slip gaji menjadi satu entri."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input__create_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__create_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__create_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input__create_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__create_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_line__create_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__create_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__create_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__create_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__create_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input__create_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__create_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__create_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input__create_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__create_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_line__create_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__create_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__create_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__create_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__create_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__credit_account_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_salary_rule_view_search
+msgid "Credit Account"
+msgstr "Akun Kredit"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__credit_account_2b_reconciled_ids
+msgid "Credit Accounts To Be Reconciled"
+msgstr "Akun Kredit yang Akan Direkonsiliasi"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__credit_usage_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__credit_usage_id
+msgid "Credit Usage"
+msgstr "Penggunaan Kredit"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_type_view_form
+msgid "Credit Usage Configurator"
+msgstr "Konfigurator Penggunaan Kredit"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__credit_usage_domain
+msgid "Credit Usage Domain"
+msgstr "Domain Penggunaan Kredit"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__credit_usage_python_code
+msgid "Credit Usage Python Code"
+msgstr "Kode Python Penggunaan Kredit"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__credit_usage_selection_method
+msgid "Credit Usage Selection Method"
+msgstr "Metode Pemilihan Penggunaan Kredit"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__credit_usage_ids
+msgid "Credit Usages"
+msgstr "Penggunaan Kredit"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__date
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_view_search
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__date_end
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_view_search
+msgid "Date End"
+msgstr "Tanggal Berakhir"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__date_start
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_view_search
+msgid "Date Start"
+msgstr "Tanggal Mulai"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__debit_account_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_salary_rule_view_search
+msgid "Debit Account"
+msgstr "Akun Debit"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__debit_account_2b_reconciled_ids
+msgid "Debit Accounts To Be Reconciled"
+msgstr "Akun Debit yang Akan Direkonsiliasi"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__debit_usage_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__debit_usage_id
+msgid "Debit Usage"
+msgstr "Penggunaan Debit"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_type_view_form
+msgid "Debit Usage Configurator"
+msgstr "Konfigurator Penggunaan Debit"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__debit_usage_domain
+msgid "Debit Usage Domain"
+msgstr "Domain Penggunaan Debit"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__debit_usage_python_code
+msgid "Debit Usage Python Code"
+msgstr "Kode Python Penggunaan Debit"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__debit_usage_selection_method
+msgid "Debit Usage Selection Method"
+msgstr "Metode Pemilihan Penggunaan Debit"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__debit_usage_ids
+msgid "Debit Usages"
+msgstr "Penggunaan Debit"
+
+#. module: ssi_hr_payroll
+#: model:hr.salary_rule_category,name:ssi_hr_payroll.rule_categ_demo3
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_view_form
+msgid "Deduction"
+msgstr "Potongan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__deduction_ref_move_line_ids
+msgid "Deduction Ref Move Lines"
+msgstr "Baris Jurnal Referensi Potongan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__default_amount
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__default_amount
+msgid "Default Amount"
+msgstr "Jumlah Default"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__department_id
+msgid "Department"
+msgstr "Departemen"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_view_form
+msgid "Details"
+msgstr "Detail"
+
+#. module: ssi_hr_payroll
+#: model:res.groups,name:ssi_hr_payroll.hr_payslip_direct_subordinate_group
+msgid "Direct Subordinate"
+msgstr "Bawahan Langsung"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input__display_name
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__display_name
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__display_name
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input__display_name
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__display_name
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_line__display_name
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__display_name
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__display_name
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__display_name
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__display_name
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields.selection,name:ssi_hr_payroll.selection__hr_payslip_type__analytic_account_selection_method__domain
+#: model:ir.model.fields.selection,name:ssi_hr_payroll.selection__hr_payslip_type__credit_usage_selection_method__domain
+#: model:ir.model.fields.selection,name:ssi_hr_payroll.selection__hr_payslip_type__debit_usage_selection_method__domain
+#: model:ir.model.fields.selection,name:ssi_hr_payroll.selection__hr_payslip_type__employee_selection_method__domain
+msgid "Domain"
+msgstr "Domain"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__analytic_account_domain
+msgid ""
+"Domain used to filter the analytic accounts allowed on payslips of this type "
+"when 'Analytic Account Selection Method' is set to 'Domain'."
+msgstr ""
+"Domain yang digunakan untuk menyaring akun analitik yang diizinkan pada slip "
+"gaji berjenis ini bila 'Metode Pemilihan Akun Analitik' diatur ke 'Domain'."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__credit_usage_domain
+msgid ""
+"Domain used to filter the credit usages allowed on payslips of this type "
+"when 'Credit Usage Selection Method' is set to 'Domain'."
+msgstr ""
+"Domain yang digunakan untuk menyaring penggunaan kredit yang diizinkan pada "
+"slip gaji berjenis ini bila 'Metode Pemilihan Penggunaan Kredit' diatur ke "
+"'Domain'."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__debit_usage_domain
+msgid ""
+"Domain used to filter the debit usages allowed on payslips of this type when "
+"'Debit Usage Selection Method' is set to 'Domain'."
+msgstr ""
+"Domain yang digunakan untuk menyaring penggunaan debit yang diizinkan pada "
+"slip gaji berjenis ini bila 'Metode Pemilihan Penggunaan Debit' diatur ke "
+"'Domain'."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__employee_domain
+msgid ""
+"Domain used to filter the employees allowed to be assigned a payslip of this "
+"type when 'Employee Selection Method' is set to 'Domain'."
+msgstr ""
+"Domain yang digunakan untuk menyaring karyawan yang diizinkan menerima slip "
+"gaji berjenis ini bila 'Metode Pemilihan Karyawan' diatur ke 'Domain'."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields.selection,name:ssi_hr_payroll.selection__hr_payslip__state__done
+msgid "Done"
+msgstr "Selesai"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__done_ok
+msgid ""
+"Done policy\n"
+"\n"
+"* If active user can see and execute 'Done' button"
+msgstr ""
+"Kebijakan selesai\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Selesai'"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields.selection,name:ssi_hr_payroll.selection__hr_payslip__state__draft
+msgid "Draft"
+msgstr "Draf"
+
+#. module: ssi_hr_payroll
+#: model:hr.salary_contribution,name:ssi_hr_payroll.salary_contribution_demo1
+#: model:ir.model,name:ssi_hr_payroll.model_hr_employee
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__employee_id
+msgid "Employee"
+msgstr "Karyawan"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_type_view_form
+msgid "Employee Configurator"
+msgstr "Konfigurator Karyawan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__employee_domain
+msgid "Employee Domain"
+msgstr "Domain Karyawan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model,name:ssi_hr_payroll.model_hr_employee_input
+msgid "Employee Input"
+msgstr "Input Karyawan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model,name:ssi_hr_payroll.model_hr_employee_input_type
+#: model:res.groups,name:ssi_hr_payroll.hr_employee_input_type_configurator_group
+msgid "Employee Input Type"
+msgstr "Jenis Input Karyawan"
+
+#. module: ssi_hr_payroll
+#: model:ir.actions.act_window,name:ssi_hr_payroll.hr_employee_input_type_action
+#: model:ir.ui.menu,name:ssi_hr_payroll.hr_employee_input_type_menu
+msgid "Employee Input Types"
+msgstr "Jenis Input Karyawan"
+
+#. module: ssi_hr_payroll
+#: model:hr.payslip_input_type,name:ssi_hr_payroll.hr_payslip_input_type_demo4
+#: model:hr.salary_rule,name:ssi_hr_payroll.salary_rule_demo6
+msgid "Employee Loan"
+msgstr "Pinjaman Karyawan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__employee_partner_id
+msgid "Employee Partner"
+msgstr "Mitra Karyawan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model,name:ssi_hr_payroll.model_hr_payslip
+msgid "Employee Payslip"
+msgstr "Slip Gaji Karyawan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__employee_python_code
+msgid "Employee Python Code"
+msgstr "Kode Python Karyawan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__employee_selection_method
+msgid "Employee Selection Method"
+msgstr "Metode Pemilihan Karyawan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__employee_ids
+msgid "Employees"
+msgstr "Karyawan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__allowed_employee_ids
+msgid ""
+"Employees allowed on 'Employee' as configured on the payslip type's M2O "
+"configurator."
+msgstr ""
+"Karyawan yang diizinkan pada 'Karyawan' sesuai konfigurasi konfigurator M2O "
+"jenis slip gaji."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__employee_ids
+msgid ""
+"Employees allowed to be assigned a payslip of this type when 'Employee "
+"Selection Method' is set to 'Manual'."
+msgstr ""
+"Karyawan yang diizinkan menerima slip gaji berjenis ini bila 'Metode "
+"Pemilihan Karyawan' diatur ke 'Manual'."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__employee_partner_id
+msgid ""
+"Enter here the private address of the employee, not the one linked to your "
+"company."
+msgstr ""
+"Masukkan alamat pribadi karyawan di sini, bukan alamat yang terkait dengan "
+"perusahaan Anda."
+
+#. module: ssi_hr_payroll
+#: code:addons/ssi_hr_payroll/models/hr_salary_rule.py:0
+#, python-format
+msgid ""
+"Error evaluating a conditions.\n"
+" %s"
+msgstr ""
+"Kesalahan saat mengevaluasi kondisi.\n"
+" %s"
+
+#. module: ssi_hr_payroll
+#: code:addons/ssi_hr_payroll/models/hr_salary_rule.py:0
+#, python-format
+msgid ""
+"Error evaluating conditions.\n"
+" %s"
+msgstr ""
+"Kesalahan saat mengevaluasi kondisi.\n"
+" %s"
+
+#. module: ssi_hr_payroll
+#: code:addons/ssi_hr_payroll/models/hr_salary_rule_category.py:0
+#, python-format
+msgid "Error! You cannot create recursive hierarchy of Salary Rule Category."
+msgstr ""
+"Galat! Anda tidak dapat membuat hierarki Kategori Aturan Gaji yang rekursif."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__message_follower_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__message_follower_ids
+msgid "Followers"
+msgstr "Pengikut"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__message_channel_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__message_channel_ids
+msgid "Followers (Channels)"
+msgstr "Pengikut (Saluran)"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__message_partner_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pengikut (Mitra)"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_employee_input_type__activity_type_icon
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__activity_type_icon
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_input_type__activity_type_icon
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__activity_type_icon
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_contribution__activity_type_icon
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule__activity_type_icon
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule_category__activity_type_icon
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_structure__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Ikon Font Awesome, mis. fa-tasks"
+
+#. module: ssi_hr_payroll
+#: model:hr.salary_structure,name:ssi_hr_payroll.hr_salary_structure_demo2
+msgid "Full Time Employee"
+msgstr "Karyawan Penuh Waktu"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_salary_rule_view_form
+msgid "General"
+msgstr "Umum"
+
+#. module: ssi_hr_payroll
+#: model:hr.salary_rule,name:ssi_hr_payroll.salary_rule_demo2
+#: model:hr.salary_rule_category,name:ssi_hr_payroll.rule_categ_demo4
+msgid "Gross"
+msgstr "Bruto"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_employee_input_type_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_input_type_view_search
+msgid "Has Default Amount"
+msgstr "Memiliki Jumlah Default"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee__id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input__id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input__id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_line__id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__activity_exception_icon
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__activity_exception_icon
+msgid "Icon"
+msgstr "Ikon"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_employee_input_type__activity_exception_icon
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__activity_exception_icon
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_input_type__activity_exception_icon
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__activity_exception_icon
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_contribution__activity_exception_icon
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule__activity_exception_icon
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule_category__activity_exception_icon
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_structure__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikon untuk menandai aktivitas pengecualian."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_employee_input_type__message_needaction
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_employee_input_type__message_unread
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__message_needaction
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__message_unread
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_input_type__message_needaction
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_input_type__message_unread
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__message_needaction
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__message_unread
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_contribution__message_needaction
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_contribution__message_unread
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule__message_needaction
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule__message_unread
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule_category__message_needaction
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule_category__message_unread
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_structure__message_needaction
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_structure__message_unread
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_employee_input_type__message_has_error
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__message_has_error
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_input_type__message_has_error
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__message_has_error
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_contribution__message_has_error
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule__message_has_error
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule_category__message_has_error
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_structure__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, beberapa pesan mengalami kesalahan pengiriman."
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_view_form
+msgid "Input Lines"
+msgstr "Baris Input"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input__input_type_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input__input_type_id
+msgid "Input Type"
+msgstr "Jenis Input"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee__input_line_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__input_line_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__input_type_ids
+#: model:ir.ui.menu,name:ssi_hr_payroll.hr_payslip_input_type_menu
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_salary_rule_view_form
+msgid "Input Types"
+msgstr "Jenis Input"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__message_is_follower
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__message_is_follower
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__message_is_follower
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__message_is_follower
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__message_is_follower
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__message_is_follower
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__message_is_follower
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__message_is_follower
+msgid "Is Follower"
+msgstr "Adalah Pengikut"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__job_id
+msgid "Job Position"
+msgstr "Posisi Kerja"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__journal_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__journal_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_type_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_view_search
+msgid "Journal"
+msgstr "Jurnal"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields.selection,name:ssi_hr_payroll.selection__hr_payslip_type__accounting_method__batch
+msgid "Journal at Batch"
+msgstr "Jurnal di Batch"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields.selection,name:ssi_hr_payroll.selection__hr_payslip_type__accounting_method__payslip
+msgid "Journal at Payslip"
+msgstr "Jurnal di Slip Gaji"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee____last_update
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input____last_update
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type____last_update
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip____last_update
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input____last_update
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type____last_update
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_line____last_update
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type____last_update
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution____last_update
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule____last_update
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category____last_update
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure____last_update
+msgid "Last Modified on"
+msgstr "Terakhir Diubah pada"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input__write_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__write_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__write_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input__write_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__write_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_line__write_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__write_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__write_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__write_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__write_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input__write_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__write_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__write_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input__write_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__write_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_line__write_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__write_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__write_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__write_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__write_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__message_main_attachment_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Lampiran Utama"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__manager_id
+msgid "Manager"
+msgstr "Manajer"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields.selection,name:ssi_hr_payroll.selection__hr_payslip_type__analytic_account_selection_method__manual
+#: model:ir.model.fields.selection,name:ssi_hr_payroll.selection__hr_payslip_type__credit_usage_selection_method__manual
+#: model:ir.model.fields.selection,name:ssi_hr_payroll.selection__hr_payslip_type__debit_usage_selection_method__manual
+#: model:ir.model.fields.selection,name:ssi_hr_payroll.selection__hr_payslip_type__employee_selection_method__manual
+msgid "Manual"
+msgstr "Manual"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__manual_number_ok
+msgid ""
+"Manual number assignment policy\n"
+"\n"
+"* If active user can edit document number"
+msgstr ""
+"Kebijakan penetapan nomor manual\n"
+"\n"
+"* Jika aktif, pengguna dapat mengubah nomor dokumen"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_employee_input_type__active
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_input_type__active
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__active
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_contribution__active
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule__active
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule_category__active
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_structure__active
+msgid ""
+"Master data status\n"
+"\n"
+"* Inactive data can not be selected when creating new transaction\n"
+"* Transaction with inactive master data can still be viewed\n"
+"* Set master data as inactive if master data no longger needed,\n"
+"but master data already used on transaction"
+msgstr ""
+"Status data master\n"
+"\n"
+"* Data tidak aktif tidak dapat dipilih saat membuat transaksi baru\n"
+"* Transaksi dengan data master tidak aktif tetap dapat dilihat\n"
+"* Atur data master menjadi tidak aktif bila data master tidak diperlukan "
+"lagi,\n"
+"tetapi data master sudah digunakan pada transaksi"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_employee_input_type__code
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_input_type__code
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__code
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_contribution__code
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule__code
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule_category__code
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_structure__code
+msgid ""
+"Master data unique identifier.\n"
+"\n"
+"* Fill with '/' if You do not need unique identifier\n"
+"* Click 'Generate Code' button to automatically assign code.\n"
+"  Sequence template mush be set to perform this action\n"
+"  Only master data with '/' code will be assign automatic code"
+msgstr ""
+"Pengenal unik data master.\n"
+"\n"
+"* Isi dengan '/' jika Anda tidak memerlukan pengenal unik\n"
+"* Klik tombol 'Buat Kode' untuk menetapkan kode secara otomatis.\n"
+"  Templat urutan harus diatur untuk melakukan tindakan ini\n"
+"  Hanya data master dengan kode '/' yang akan diberi kode otomatis"
+
+#. module: ssi_hr_payroll
+#: model:hr.employee_input_type,name:ssi_hr_payroll.hr_employee_input_type_demo3
+#: model:hr.payslip_input_type,name:ssi_hr_payroll.hr_payslip_input_type_demo3
+#: model:hr.salary_rule,name:ssi_hr_payroll.salary_rule_demo5
+msgid "Meal Allowance"
+msgstr "Tunjangan Makan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__message_has_error
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__message_has_error
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__message_has_error
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__message_has_error
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__message_has_error
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__message_has_error
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__message_has_error
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__message_has_error
+msgid "Message Delivery error"
+msgstr "Kesalahan Pengiriman Pesan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__message_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__message_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__message_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__message_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__message_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__message_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__message_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_view_search
+msgid "Move"
+msgstr "Entri Jurnal"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__move_line_credit_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_line__move_line_credit_id
+msgid "Move Line Credit"
+msgstr "Kredit Baris Jurnal"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__move_line_debit_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_line__move_line_debit_id
+msgid "Move Line Debit"
+msgstr "Debit Baris Jurnal"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__my_activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Batas Waktu Aktivitas Saya"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__name
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__name
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__name
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__name
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__name
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__name
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__name
+msgid "Name"
+msgstr "Nama"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__need_validation
+msgid "Need Validation"
+msgstr "Perlu Validasi"
+
+#. module: ssi_hr_payroll
+#: model:hr.salary_rule,name:ssi_hr_payroll.salary_rule_demo3
+#: model:hr.salary_rule_category,name:ssi_hr_payroll.rule_categ_demo5
+msgid "Net"
+msgstr "Neto"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__activity_date_deadline
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Batas Waktu Aktivitas Berikutnya"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__activity_summary
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__activity_summary
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__activity_summary
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__activity_summary
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__activity_summary
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__activity_summary
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__activity_summary
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__activity_summary
+msgid "Next Activity Summary"
+msgstr "Ringkasan Aktivitas Berikutnya"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__activity_type_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__activity_type_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__activity_type_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__activity_type_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__activity_type_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__activity_type_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__activity_type_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__activity_type_id
+msgid "Next Activity Type"
+msgstr "Jenis Aktivitas Berikutnya"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__next_approval_ids
+msgid "Next Approvals"
+msgstr "Persetujuan Berikutnya"
+
+#. module: ssi_hr_payroll
+#: model:hr.payslip_type,name:ssi_hr_payroll.hr_payslip_type_demo1
+msgid "Normal"
+msgstr "Biasa"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__note
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__note
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__note
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__note
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__note
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__note
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__note
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__note
+msgid "Note"
+msgstr "Catatan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__message_needaction_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Tindakan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__message_has_error_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah kesalahan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_employee_input_type__message_needaction_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__message_needaction_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_input_type__message_needaction_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__message_needaction_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_contribution__message_needaction_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule__message_needaction_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule_category__message_needaction_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_structure__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr "Jumlah pesan yang memerlukan tindakan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_employee_input_type__message_has_error_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__message_has_error_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_input_type__message_has_error_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__message_has_error_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_contribution__message_has_error_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule__message_has_error_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule_category__message_has_error_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_structure__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan dengan kesalahan pengiriman"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_employee_input_type__message_unread_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__message_unread_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_input_type__message_unread_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__message_unread_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_contribution__message_unread_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule__message_unread_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule_category__message_unread_counter
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_structure__message_unread_counter
+msgid "Number of unread messages"
+msgstr "Jumlah pesan yang belum dibaca"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__parent_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__parent_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__parent_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_salary_rule_category_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_salary_rule_view_search
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_salary_structure_view_search
+msgid "Parent"
+msgstr "Induk"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__partner_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_salary_contribution_view_search
+msgid "Partner"
+msgstr "Mitra"
+
+#. module: ssi_hr_payroll
+#: model:ir.ui.menu,name:ssi_hr_payroll.hr_payroll_configuration_menu
+#: model:ir.ui.menu,name:ssi_hr_payroll.hr_payroll_root_menu
+msgid "Payroll"
+msgstr "Penggajian"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_employee_view_form
+msgid "Payroll Settings"
+msgstr "Pengaturan Penggajian"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input__employee_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input__payslip_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_line__payslip_id
+#: model:ir.module.category,name:ssi_hr_payroll.hr_payslip_data_ownership_module_category
+#: model:ir.module.category,name:ssi_hr_payroll.hr_payslip_module_category
+msgid "Payslip"
+msgstr "Slip Gaji"
+
+#. module: ssi_hr_payroll
+#: model:ir.model,name:ssi_hr_payroll.model_hr_payslip_input
+#: model:ir.model,name:ssi_hr_payroll.model_hr_payslip_line
+msgid "Payslip Input"
+msgstr "Input Slip Gaji"
+
+#. module: ssi_hr_payroll
+#: model:ir.model,name:ssi_hr_payroll.model_hr_payslip_input_type
+#: model:res.groups,name:ssi_hr_payroll.hr_payslip_input_type_configurator_group
+msgid "Payslip Input Type"
+msgstr "Jenis Input Slip Gaji"
+
+#. module: ssi_hr_payroll
+#: model:ir.actions.act_window,name:ssi_hr_payroll.hr_payslip_input_type_action
+msgid "Payslip Input Types"
+msgstr "Jenis Input Slip Gaji"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__line_ids
+msgid "Payslip Lines"
+msgstr "Baris Slip Gaji"
+
+#. module: ssi_hr_payroll
+#: model:ir.model,name:ssi_hr_payroll.model_hr_payslip_type
+#: model:res.groups,name:ssi_hr_payroll.hr_payslip_type_configurator_group
+msgid "Payslip Type"
+msgstr "Jenis Slip Gaji"
+
+#. module: ssi_hr_payroll
+#: model:ir.actions.act_window,name:ssi_hr_payroll.hr_payslip_type_action
+msgid "Payslip Types"
+msgstr "Jenis Slip Gaji"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_employee_view_form
+msgid "Payslip Variable"
+msgstr "Variabel Slip Gaji"
+
+#. module: ssi_hr_payroll
+#: code:addons/ssi_hr_payroll/models/hr_payslip.py:0
+#, python-format
+msgid "Payslip of %s"
+msgstr "Slip Gaji %s"
+
+#. module: ssi_hr_payroll
+#: model:ir.actions.act_window,name:ssi_hr_payroll.hr_payslip_action
+#: model:ir.ui.menu,name:ssi_hr_payroll.hr_payslip_menu
+msgid "Payslips"
+msgstr "Slip Gaji"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__policy_template_id
+msgid "Policy Template"
+msgstr "Templat Kebijakan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__product_id
+msgid "Product"
+msgstr "Produk"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule__product_id
+msgid "Product associated with this salary rule."
+msgstr "Produk yang terkait dengan aturan gaji ini."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__credit_usage_id
+msgid ""
+"Product usage type used to resolve the credit account of payslip entries of "
+"this type."
+msgstr ""
+"Jenis penggunaan produk yang digunakan untuk menentukan akun kredit entri "
+"slip gaji berjenis ini."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__credit_usage_id
+msgid "Product usage type used to resolve the credit account of this payslip."
+msgstr ""
+"Jenis penggunaan produk yang digunakan untuk menentukan akun kredit slip "
+"gaji ini."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__debit_usage_id
+msgid ""
+"Product usage type used to resolve the debit account of payslip entries of "
+"this type."
+msgstr ""
+"Jenis penggunaan produk yang digunakan untuk menentukan akun debit entri "
+"slip gaji berjenis ini."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__debit_usage_id
+msgid "Product usage type used to resolve the debit account of this payslip."
+msgstr ""
+"Jenis penggunaan produk yang digunakan untuk menentukan akun debit slip gaji "
+"ini."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__credit_usage_ids
+msgid ""
+"Product usage types allowed as credit usage on payslips of this type when "
+"'Credit Usage Selection Method' is set to 'Manual'."
+msgstr ""
+"Jenis penggunaan produk yang diizinkan sebagai penggunaan kredit pada slip "
+"gaji berjenis ini bila 'Metode Pemilihan Penggunaan Kredit' diatur ke "
+"'Manual'."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__debit_usage_ids
+msgid ""
+"Product usage types allowed as debit usage on payslips of this type when "
+"'Debit Usage Selection Method' is set to 'Manual'."
+msgstr ""
+"Jenis penggunaan produk yang diizinkan sebagai penggunaan debit pada slip "
+"gaji berjenis ini bila 'Metode Pemilihan Penggunaan Debit' diatur ke "
+"'Manual'."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__allowed_credit_usage_ids
+msgid ""
+"Product usage types allowed on 'Credit Usage' as configured on the payslip "
+"type's M2O configurator."
+msgstr ""
+"Jenis penggunaan produk yang diizinkan pada 'Penggunaan Kredit' sesuai "
+"konfigurasi konfigurator M2O jenis slip gaji."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__allowed_debit_usage_ids
+msgid ""
+"Product usage types allowed on 'Debit Usage' as configured on the payslip "
+"type's M2O configurator."
+msgstr ""
+"Jenis penggunaan produk yang diizinkan pada 'Penggunaan Debit' sesuai "
+"konfigurasi konfigurator M2O jenis slip gaji."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields.selection,name:ssi_hr_payroll.selection__hr_payslip_type__analytic_account_selection_method__code
+#: model:ir.model.fields.selection,name:ssi_hr_payroll.selection__hr_payslip_type__credit_usage_selection_method__code
+#: model:ir.model.fields.selection,name:ssi_hr_payroll.selection__hr_payslip_type__debit_usage_selection_method__code
+#: model:ir.model.fields.selection,name:ssi_hr_payroll.selection__hr_payslip_type__employee_selection_method__code
+msgid "Python Code"
+msgstr "Kode Python"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__condition_python
+msgid "Python Condition"
+msgstr "Kondisi Python"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__analytic_account_python_code
+msgid ""
+"Python code used to compute the analytic accounts allowed on payslips of "
+"this type when 'Analytic Account Selection Method' is set to 'Python Code'."
+msgstr ""
+"Kode Python yang digunakan untuk menghitung akun analitik yang diizinkan "
+"pada slip gaji berjenis ini bila 'Metode Pemilihan Akun Analitik' diatur ke "
+"'Kode Python'."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__credit_usage_python_code
+msgid ""
+"Python code used to compute the credit usages allowed on payslips of this "
+"type when 'Credit Usage Selection Method' is set to 'Python Code'."
+msgstr ""
+"Kode Python yang digunakan untuk menghitung penggunaan kredit yang diizinkan "
+"pada slip gaji berjenis ini bila 'Metode Pemilihan Penggunaan Kredit' diatur "
+"ke 'Kode Python'."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__debit_usage_python_code
+msgid ""
+"Python code used to compute the debit usages allowed on payslips of this "
+"type when 'Debit Usage Selection Method' is set to 'Python Code'."
+msgstr ""
+"Kode Python yang digunakan untuk menghitung penggunaan debit yang diizinkan "
+"pada slip gaji berjenis ini bila 'Metode Pemilihan Penggunaan Debit' diatur "
+"ke 'Kode Python'."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__employee_python_code
+msgid ""
+"Python code used to compute the employees allowed to be assigned a payslip "
+"of this type when 'Employee Selection Method' is set to 'Python Code'."
+msgstr ""
+"Kode Python yang digunakan untuk menghitung karyawan yang diizinkan menerima "
+"slip gaji berjenis ini bila 'Metode Pemilihan Karyawan' diatur ke 'Kode "
+"Python'."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_line__quantity
+msgid "Quantity"
+msgstr "Kuantitas"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_line__rate
+msgid "Rate (%)"
+msgstr "Tarif (%)"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__reconcile_credit_account_id
+msgid "Reconcile Credit Account"
+msgstr "Rekonsiliasi Akun Kredit"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__reconcile_credit
+msgid "Reconcile Credit Move"
+msgstr "Rekonsiliasi Entri Kredit"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__reconcile_debit_account_id
+msgid "Reconcile Debit Account"
+msgstr "Rekonsiliasi Akun Debit"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__reconcile_debit
+msgid "Reconcile Debit Move"
+msgstr "Rekonsiliasi Entri Debit"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_view_form
+msgid "Reference"
+msgstr "Referensi"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__reject_ok
+msgid ""
+"Reject policy\n"
+"\n"
+"* If active user can see and execute 'Reject' button"
+msgstr ""
+"Kebijakan penolakan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Tolak'"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__rejected
+#: model:ir.model.fields.selection,name:ssi_hr_payroll.selection__hr_payslip__state__reject
+msgid "Rejected"
+msgstr "Ditolak"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_view_form
+msgid "Reload"
+msgstr "Muat Ulang"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__user_id
+msgid "Responsible"
+msgstr "Penanggung Jawab"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__activity_user_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__activity_user_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__activity_user_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__activity_user_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__activity_user_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__activity_user_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__activity_user_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__activity_user_id
+msgid "Responsible User"
+msgstr "Pengguna Penanggung Jawab"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__restart_approval_ok
+msgid ""
+"Restart approval policy\n"
+"\n"
+"* If active user can see and execute 'Restart Approval' button"
+msgstr ""
+"Kebijakan mulai ulang persetujuan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang "
+"Persetujuan'"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__restart_ok
+msgid ""
+"Restart policy\n"
+"\n"
+"* If active user can see and execute 'Restart' button"
+msgstr ""
+"Kebijakan mulai ulang\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang'"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__reviewer_id
+msgid "Reviewer"
+msgstr "Pemeriksa"
+
+#. module: ssi_hr_payroll
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_salary_structure_view_form
+msgid "Rules"
+msgstr "Aturan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model,name:ssi_hr_payroll.model_hr_salary_contribution
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__contribution_id
+#: model:res.groups,name:ssi_hr_payroll.hr_salary_contribution_configurator_group
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_salary_rule_view_search
+msgid "Salary Contribution"
+msgstr "Kontribusi Gaji"
+
+#. module: ssi_hr_payroll
+#: model:ir.actions.act_window,name:ssi_hr_payroll.hr_salary_contribution_action
+#: model:ir.ui.menu,name:ssi_hr_payroll.hr_salary_contribution_menu
+msgid "Salary Contributions"
+msgstr "Kontribusi Gaji"
+
+#. module: ssi_hr_payroll
+#: model:ir.model,name:ssi_hr_payroll.model_hr_salary_rule
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_line__rule_id
+#: model:res.groups,name:ssi_hr_payroll.hr_salary_rule_configurator_group
+msgid "Salary Rule"
+msgstr "Aturan Gaji"
+
+#. module: ssi_hr_payroll
+#: model:ir.actions.act_window,name:ssi_hr_payroll.hr_salary_rule_category_action
+#: model:ir.ui.menu,name:ssi_hr_payroll.hr_salary_rule_category_menu
+msgid "Salary Rule Categories"
+msgstr "Kategori Aturan Gaji"
+
+#. module: ssi_hr_payroll
+#: model:ir.model,name:ssi_hr_payroll.model_hr_salary_rule_category
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_line__category_id
+#: model:res.groups,name:ssi_hr_payroll.hr_salary_rule_category_configurator_group
+msgid "Salary Rule Category"
+msgstr "Kategori Aturan Gaji"
+
+#. module: ssi_hr_payroll
+#: model:ir.actions.act_window,name:ssi_hr_payroll.hr_salary_rule_action
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__rule_ids
+#: model:ir.ui.menu,name:ssi_hr_payroll.hr_salary_rule_menu
+msgid "Salary Rules"
+msgstr "Aturan Gaji"
+
+#. module: ssi_hr_payroll
+#: model:ir.model,name:ssi_hr_payroll.model_hr_salary_structure
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee__salary_structure_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__structure_id
+#: model:res.groups,name:ssi_hr_payroll.hr_salary_structure_configurator_group
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_view_search
+msgid "Salary Structure"
+msgstr "Struktur Gaji"
+
+#. module: ssi_hr_payroll
+#: model:ir.actions.act_window,name:ssi_hr_payroll.hr_salary_structure_action
+#: model:ir.ui.menu,name:ssi_hr_payroll.hr_salary_structure_menu
+msgid "Salary Structures"
+msgstr "Struktur Gaji"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule__contribution_id
+msgid ""
+"Salary contribution record linked to this rule for employer/employee "
+"contribution calculations."
+msgstr ""
+"Rekaman kontribusi gaji yang ditautkan ke aturan ini untuk perhitungan "
+"kontribusi pemberi kerja/karyawan."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__sequence
+msgid "Sequence"
+msgstr "Urutan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__state
+msgid "State"
+msgstr "Status"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_employee_input_type__activity_state
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__activity_state
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_input_type__activity_state
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__activity_state
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_contribution__activity_state
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule__activity_state
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule_category__activity_state
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_structure__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: Batas waktu sudah terlewat\n"
+"Hari ini: Tanggal aktivitas adalah hari ini\n"
+"Terencana: Aktivitas mendatang."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__analytic_account_selection_method
+msgid ""
+"Strategy used to compute the analytic accounts allowed on payslips of this "
+"type. 'Manual' uses 'Analytic Accounts', 'Domain' evaluates 'Analytic "
+"Account Domain', 'Python Code' evaluates 'Analytic Account Python Code'."
+msgstr ""
+"Strategi yang digunakan untuk menghitung akun analitik yang diizinkan pada "
+"slip gaji berjenis ini. 'Manual' memakai 'Akun Analitik', 'Domain' "
+"mengevaluasi 'Domain Akun Analitik', 'Kode Python' mengevaluasi 'Kode Python "
+"Akun Analitik'."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__credit_usage_selection_method
+msgid ""
+"Strategy used to compute the credit usages allowed on payslips of this type. "
+"'Manual' uses 'Credit Usages', 'Domain' evaluates 'Credit Usage Domain', "
+"'Python Code' evaluates 'Credit Usage Python Code'."
+msgstr ""
+"Strategi yang digunakan untuk menghitung penggunaan kredit yang diizinkan "
+"pada slip gaji berjenis ini. 'Manual' memakai 'Penggunaan Kredit', 'Domain' "
+"mengevaluasi 'Domain Penggunaan Kredit', 'Kode Python' mengevaluasi 'Kode "
+"Python Penggunaan Kredit'."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__debit_usage_selection_method
+msgid ""
+"Strategy used to compute the debit usages allowed on payslips of this type. "
+"'Manual' uses 'Debit Usages', 'Domain' evaluates 'Debit Usage Domain', "
+"'Python Code' evaluates 'Debit Usage Python Code'."
+msgstr ""
+"Strategi yang digunakan untuk menghitung penggunaan debit yang diizinkan "
+"pada slip gaji berjenis ini. 'Manual' memakai 'Penggunaan Debit', 'Domain' "
+"mengevaluasi 'Domain Penggunaan Debit', 'Kode Python' mengevaluasi 'Kode "
+"Python Penggunaan Debit'."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__employee_selection_method
+msgid ""
+"Strategy used to compute the employees allowed on payslips of this type. "
+"'Manual' uses 'Employees', 'Domain' evaluates 'Employee Domain', 'Python "
+"Code' evaluates 'Employee Python Code'."
+msgstr ""
+"Strategi yang digunakan untuk menghitung karyawan yang diizinkan pada slip "
+"gaji berjenis ini. 'Manual' memakai 'Karyawan', 'Domain' mengevaluasi "
+"'Domain Karyawan', 'Kode Python' mengevaluasi 'Kode Python Karyawan'."
+
+#. module: ssi_hr_payroll
+#: code:addons/ssi_hr_payroll/models/hr_payslip.py:0
+#, python-format
+msgid ""
+"The Expense Journal %s has not properly configured the Credit or Debit "
+"Account!"
+msgstr ""
+"Jurnal Biaya %s belum dikonfigurasi dengan benar pada Akun Kredit atau Debit!"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_line__total
+msgid "Total"
+msgstr "Total"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__name
+msgid ""
+"Transaction/document number\n"
+"\n"
+"* Unique indentifer of transaction\n"
+"* Leave '/' to automatically generate number\n"
+"* Change '/' into any number/identifier to manually assign number.\n"
+"  Manual number assignment can be done in 'Draft' state\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign "
+"number.\n"
+"* Transaction with number other than '/' can not be deleted."
+msgstr ""
+"Nomor transaksi/dokumen\n"
+"\n"
+"* Pengenal unik transaksi\n"
+"* Biarkan '/' untuk membuat nomor secara otomatis\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara "
+"manual.\n"
+"  Penetapan nomor manual dapat dilakukan pada status 'Draf'\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Secara "
+"Manual' yang dapat menetapkan nomor secara manual.\n"
+"* Transaksi dengan nomor selain '/' tidak dapat dihapus."
+
+#. module: ssi_hr_payroll
+#: model:hr.employee_input_type,name:ssi_hr_payroll.hr_employee_input_type_demo2
+#: model:hr.payslip_input_type,name:ssi_hr_payroll.hr_payslip_input_type_demo2
+#: model:hr.salary_rule,name:ssi_hr_payroll.salary_rule_demo4
+msgid "Transportation Allowance"
+msgstr "Tunjangan Transportasi"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__type_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll.hr_payslip_view_search
+msgid "Type"
+msgstr "Jenis"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_employee_input_type__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_input_type__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_contribution__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule_category__activity_exception_decoration
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_structure__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Jenis aktivitas pengecualian pada rekaman."
+
+#. module: ssi_hr_payroll
+#: model:ir.ui.menu,name:ssi_hr_payroll.hr_payslip_type_menu
+msgid "Types"
+msgstr "Jenis"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__message_unread
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__message_unread
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__message_unread
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__message_unread
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__message_unread
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__message_unread
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__message_unread
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__message_unread
+msgid "Unread Messages"
+msgstr "Pesan yang Belum Dibaca"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__message_unread_counter
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr "Penghitung Pesan yang Belum Dibaca"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule__sequence
+msgid "Use to arrange calculation sequence"
+msgstr "Digunakan untuk mengatur urutan perhitungan"
+
+#. module: ssi_hr_payroll
+#: model:res.groups,name:ssi_hr_payroll.hr_payslip_user_group
+msgid "User"
+msgstr "Pengguna"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__user_id
+msgid ""
+"User that responsible for document\n"
+"\n"
+"* Create user can be different with responsible user\n"
+"* Automatically filled with user that initiate document creation.\n"
+"  Default responsible can be changed."
+msgstr ""
+"Pengguna yang bertanggung jawab atas dokumen\n"
+"\n"
+"* Pengguna pembuat dapat berbeda dengan pengguna penanggung jawab\n"
+"* Terisi otomatis dengan pengguna yang memulai pembuatan dokumen.\n"
+"  Penanggung jawab default dapat diubah."
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__reviewer_id
+msgid ""
+"User that responsible to review document\n"
+"\n"
+"* Unless it configured to approve reviewer does not equal to approver"
+msgstr ""
+"Pengguna yang bertanggung jawab memeriksa dokumen\n"
+"\n"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan "
+"penyetuju"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__active_approver_user_ids
+msgid "Users that can approve/reject document"
+msgstr "Pengguna yang dapat menyetujui/menolak dokumen"
+
+#. module: ssi_hr_payroll
+#: model:res.groups,name:ssi_hr_payroll.hr_payslip_validator_group
+msgid "Validator"
+msgstr "Validator"
+
+#. module: ssi_hr_payroll
+#: model:res.groups,name:ssi_hr_payroll.hr_payslip_viewer_group
+msgid "Viewer"
+msgstr "Penampil"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields.selection,name:ssi_hr_payroll.selection__hr_payslip__state__confirm
+msgid "Waiting for Approval"
+msgstr "Menunggu Persetujuan"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_employee_input_type__website_message_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip__website_message_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_input_type__website_message_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_payslip_type__website_message_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_contribution__website_message_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule__website_message_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_rule_category__website_message_ids
+#: model:ir.model.fields,field_description:ssi_hr_payroll.field_hr_salary_structure__website_message_ids
+msgid "Website Messages"
+msgstr "Pesan Situs Web"
+
+#. module: ssi_hr_payroll
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_employee_input_type__website_message_ids
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip__website_message_ids
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_input_type__website_message_ids
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_payslip_type__website_message_ids
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_contribution__website_message_ids
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule__website_message_ids
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_rule_category__website_message_ids
+#: model:ir.model.fields,help:ssi_hr_payroll.field_hr_salary_structure__website_message_ids
+msgid "Website communication history"
+msgstr "Riwayat komunikasi situs web"
+
+#. module: ssi_hr_payroll
+#: code:addons/ssi_hr_payroll/models/hr_salary_rule.py:0
+#, python-format
+msgid "You cannot create a recursive salary rule."
+msgstr "Anda tidak dapat membuat aturan gaji yang rekursif."
+
+#. module: ssi_hr_payroll
+#: code:addons/ssi_hr_payroll/models/hr_salary_structure.py:0
+#, python-format
+msgid "You cannot create a recursive salary structure."
+msgstr "Anda tidak dapat membuat struktur gaji yang rekursif."
