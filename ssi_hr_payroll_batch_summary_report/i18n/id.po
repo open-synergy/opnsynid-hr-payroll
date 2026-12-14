@@ -1,0 +1,142 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_hr_payroll_batch_summary_report
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: id\n"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch_summary_report.batch_summary_content
+msgid "<i class=\"fa fa-file-excel-o\"/> Export XLSX"
+msgstr "<i class=\"fa fa-file-excel-o\"/> Ekspor XLSX"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch_summary_report.batch_summary_content
+msgid "<i class=\"fa fa-file-pdf-o\"/> Download PDF"
+msgstr "<i class=\"fa fa-file-pdf-o\"/> Unduh PDF"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch_summary_report.batch_summary_content
+msgid "BULAN:"
+msgstr "BULAN:"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch_summary_report.batch_summary_content
+msgid "DAFTAR GAJI"
+msgstr "DAFTAR GAJI"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch_summary_report.field_hr_payslip_batch__display_name
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch_summary_report.field_report_ssi_hr_payroll_batch_summary_report_batch_summary__display_name
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch_summary_report.field_report_ssi_hr_payroll_batch_summary_report_batch_summary_xlsx__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: code:addons/ssi_hr_payroll_batch_summary_report/reports/report_ssi_hr_payroll_batch_summary_report_batch_summary_xlsx.py:0
+#, python-format
+msgid "Employee Name"
+msgstr "Nama Karyawan"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: model:ir.model,name:ssi_hr_payroll_batch_summary_report.model_hr_payslip_batch
+msgid "Employee Payslip Batch"
+msgstr "Batch Slip Gaji Karyawan"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch_summary_report.hr_payslip_batch_view_form_salary_summary
+msgid "Export XLSX"
+msgstr "Ekspor XLSX"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch_summary_report.field_hr_payslip_batch__id
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch_summary_report.field_report_ssi_hr_payroll_batch_summary_report_batch_summary__id
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch_summary_report.field_report_ssi_hr_payroll_batch_summary_report_batch_summary_xlsx__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch_summary_report.field_hr_payslip_batch____last_update
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch_summary_report.field_report_ssi_hr_payroll_batch_summary_report_batch_summary____last_update
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch_summary_report.field_report_ssi_hr_payroll_batch_summary_report_batch_summary_xlsx____last_update
+msgid "Last Modified on"
+msgstr "Terakhir Diubah pada"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch_summary_report.batch_summary_content
+msgid "Nama"
+msgstr "Nama"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: code:addons/ssi_hr_payroll_batch_summary_report/reports/report_ssi_hr_payroll_batch_summary_report_batch_summary_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch_summary_report.batch_summary_content
+#, python-format
+msgid "No"
+msgstr "No"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: model:ir.model,name:ssi_hr_payroll_batch_summary_report.model_report_ssi_hr_payroll_batch_summary_report_batch_summary
+msgid "Payslip Batch Salary Summary Report"
+msgstr "Laporan Ringkasan Gaji Batch Slip Gaji"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: model:ir.model,name:ssi_hr_payroll_batch_summary_report.model_report_ssi_hr_payroll_batch_summary_report_batch_summary_xlsx
+msgid "Payslip Batch Salary Summary XLSX Report"
+msgstr "Laporan XLSX Ringkasan Gaji Batch Slip Gaji"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: code:addons/ssi_hr_payroll_batch_summary_report/reports/report_ssi_hr_payroll_batch_summary_report_batch_summary_xlsx.py:0
+#, python-format
+msgid "Period: %s s/d %s"
+msgstr "Periode: %s s/d %s"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch_summary_report.batch_summary_content
+msgid "Periode:"
+msgstr "Periode:"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: code:addons/ssi_hr_payroll_batch_summary_report/reports/report_ssi_hr_payroll_batch_summary_report_batch_summary_xlsx.py:0
+#, python-format
+msgid "SALARY SUMMARY %s"
+msgstr "RINGKASAN GAJI %s"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: code:addons/ssi_hr_payroll_batch_summary_report/reports/report_ssi_hr_payroll_batch_summary_report_batch_summary_xlsx.py:0
+#: model:ir.actions.report,name:ssi_hr_payroll_batch_summary_report.action_report_hr_payslip_batch_summary_html
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch_summary_report.hr_payslip_batch_view_form_salary_summary
+#, python-format
+msgid "Salary Summary"
+msgstr "Ringkasan Gaji"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: model:ir.actions.report,name:ssi_hr_payroll_batch_summary_report.action_report_hr_payslip_batch_summary_pdf
+msgid "Salary Summary PDF"
+msgstr "Ringkasan Gaji PDF"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: model:ir.actions.report,name:ssi_hr_payroll_batch_summary_report.action_report_hr_payslip_batch_summary_xlsx
+msgid "Salary Summary XLSX"
+msgstr "Ringkasan Gaji XLSX"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: code:addons/ssi_hr_payroll_batch_summary_report/reports/report_ssi_hr_payroll_batch_summary_report_batch_summary_xlsx.py:0
+#: code:addons/ssi_hr_payroll_batch_summary_report/reports/report_ssi_hr_payroll_batch_summary_report_batch_summary_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch_summary_report.batch_summary_content
+#, python-format
+msgid "Total"
+msgstr "Total"
+
+#. module: ssi_hr_payroll_batch_summary_report
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch_summary_report.batch_summary_content
+msgid "s/d"
+msgstr "s/d"
