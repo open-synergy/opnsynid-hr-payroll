@@ -1,0 +1,1272 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ssi_hr_payroll_batch
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 14.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"Language: id\n"
+
+#. module: ssi_hr_payroll_batch
+#: code:addons/ssi_hr_payroll_batch/models/hr_payslip_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"                Context: Start payslip batch\n"
+"                Database ID: %s\n"
+"                Problem: No employees selected\n"
+"                Solution: Select employees\n"
+"                "
+msgstr ""
+"\n"
+"                Konteks: Memulai batch slip gaji\n"
+"                ID Database: %s\n"
+"                Masalah: Tidak ada karyawan yang dipilih\n"
+"                Solusi: Pilih karyawan\n"
+"                "
+
+#. module: ssi_hr_payroll_batch
+#: code:addons/ssi_hr_payroll_batch/models/hr_payslip_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Create balance adjustment for payslip batch\n"
+"Database ID: %s\n"
+"Problem: Journal '%s' has no default account configured\n"
+"Solution: Set a default account on the journal, or configure it via the accounting journal settings\n"
+"                "
+msgstr ""
+"\n"
+"Konteks: Membuat penyesuaian saldo untuk batch slip gaji\n"
+"ID Database: %s\n"
+"Masalah: Jurnal '%s' belum memiliki akun default\n"
+"Solusi: Atur akun default pada jurnal, atau konfigurasikan melalui pengaturan jurnal akuntansi\n"
+"                "
+
+#. module: ssi_hr_payroll_batch
+#: code:addons/ssi_hr_payroll_batch/wizards/import_payslip_batch_input.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Import payslip batch input\n"
+"Database ID: %s\n"
+"Problem: Payslip %s is not in Draft state and cannot be edited\n"
+"Solution: Only import inputs while every payslip is still in Draft state\n"
+msgstr ""
+"\n"
+"Konteks: Impor input batch slip gaji\n"
+"ID Database: %s\n"
+"Masalah: Slip gaji %s tidak berstatus Draf dan tidak dapat diubah\n"
+"Solusi: Impor input hanya selama seluruh slip gaji masih berstatus Draf\n"
+
+#. module: ssi_hr_payroll_batch
+#: code:addons/ssi_hr_payroll_batch/wizards/import_payslip_batch_input.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Import payslip batch input\n"
+"Database ID: %s\n"
+"Problem: Payslip ID %s does not belong to this payslip batch\n"
+"Solution: Use the xlsx file exported from this payslip batch\n"
+msgstr ""
+"\n"
+"Konteks: Impor input batch slip gaji\n"
+"ID Database: %s\n"
+"Masalah: ID slip gaji %s bukan bagian dari batch slip gaji ini\n"
+"Solusi: Gunakan berkas xlsx yang diekspor dari batch slip gaji ini\n"
+
+#. module: ssi_hr_payroll_batch
+#: code:addons/ssi_hr_payroll_batch/wizards/import_payslip_batch_input.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Import payslip batch input\n"
+"Database ID: %s\n"
+"Problem: Python library 'openpyxl' is not available\n"
+"Solution: Install the 'openpyxl' library on the Odoo server\n"
+msgstr ""
+"\n"
+"Konteks: Impor input batch slip gaji\n"
+"ID Database: %s\n"
+"Masalah: Pustaka Python 'openpyxl' tidak tersedia\n"
+"Solusi: Pasang pustaka 'openpyxl' pada server Odoo\n"
+
+#. module: ssi_hr_payroll_batch
+#: code:addons/ssi_hr_payroll_batch/wizards/import_payslip_batch_input.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Import payslip batch input\n"
+"Database ID: %s\n"
+"Problem: The uploaded file is not a valid xlsx spreadsheet (%s)\n"
+"Solution: Upload the xlsx file exported from this payslip batch\n"
+msgstr ""
+"\n"
+"Konteks: Impor input batch slip gaji\n"
+"ID Database: %s\n"
+"Masalah: Berkas yang diunggah bukan lembar kerja xlsx yang valid (%s)\n"
+"Solusi: Unggah berkas xlsx yang diekspor dari batch slip gaji ini\n"
+
+#. module: ssi_hr_payroll_batch
+#: code:addons/ssi_hr_payroll_batch/wizards/import_payslip_batch_input.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Import payslip batch input\n"
+"Database ID: %s\n"
+"Problem: The uploaded spreadsheet is empty\n"
+"Solution: Upload the xlsx file exported from this payslip batch\n"
+msgstr ""
+"\n"
+"Konteks: Impor input batch slip gaji\n"
+"ID Database: %s\n"
+"Masalah: Lembar kerja yang diunggah kosong\n"
+"Solusi: Unggah berkas xlsx yang diekspor dari batch slip gaji ini\n"
+
+#. module: ssi_hr_payroll_batch
+#: code:addons/ssi_hr_payroll_batch/wizards/import_payslip_batch_input.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Import payslip batch input\n"
+"Database ID: %s\n"
+"Problem: Unknown input code(s) in spreadsheet header: %s\n"
+"Solution: Use the xlsx file exported from this payslip batch without changing\n"
+"the header row\n"
+msgstr ""
+"\n"
+"Konteks: Impor input batch slip gaji\n"
+"ID Database: %s\n"
+"Masalah: Kode input tidak dikenal pada header lembar kerja: %s\n"
+"Solusi: Gunakan berkas xlsx yang diekspor dari batch slip gaji ini tanpa mengubah\n"
+"baris header\n"
+
+#. module: ssi_hr_payroll_batch
+#: code:addons/ssi_hr_payroll_batch/models/hr_payslip.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Payslip workflow action '%s'\n"
+"Database ID: %s\n"
+"Problem: This payslip belongs to a batch and cannot be processed individually\n"
+"Solution: Use the payslip batch workflow to drive payslip state changes\n"
+"                "
+msgstr ""
+"\n"
+"Konteks: Aksi alur kerja slip gaji '%s'\n"
+"ID Database: %s\n"
+"Masalah: Slip gaji ini merupakan bagian dari batch dan tidak dapat diproses secara terpisah\n"
+"Solusi: Gunakan alur kerja batch slip gaji untuk mengubah status slip gaji\n"
+"                "
+
+#. module: ssi_hr_payroll_batch
+#: code:addons/ssi_hr_payroll_batch/models/hr_payslip_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Process payslip batch to done\n"
+"Database ID: %s\n"
+"Problem: %d payslip(s) could not be transitioned to done state\n"
+"Solution: Check the individual payslip state, approval configuration, and required fields\n"
+"                "
+msgstr ""
+"\n"
+"Konteks: Memproses batch slip gaji menjadi selesai\n"
+"ID Database: %s\n"
+"Masalah: %d slip gaji tidak dapat dialihkan ke status selesai\n"
+"Solusi: Periksa status masing-masing slip gaji, konfigurasi persetujuan, dan field yang wajib diisi\n"
+"                "
+
+#. module: ssi_hr_payroll_batch
+#: code:addons/ssi_hr_payroll_batch/models/hr_payslip_batch.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Validate payslip batch accounting configuration\n"
+"Database ID: %s\n"
+"Problem: Journal is required when Accounting Method is 'Journal at Batch'\n"
+"Solution: Set a journal on the batch, or change the Accounting Method to 'Journal at Payslip'\n"
+"                    "
+msgstr ""
+"\n"
+"Konteks: Memvalidasi konfigurasi akuntansi batch slip gaji\n"
+"ID Database: %s\n"
+"Masalah: Jurnal wajib diisi bila Metode Akuntansi adalah 'Jurnal di Batch'\n"
+"Solusi: Atur jurnal pada batch, atau ubah Metode Akuntansi menjadi 'Jurnal di Slip Gaji'\n"
+"                    "
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__move_id
+msgid "# Accounting Entry"
+msgstr "No. Entri Akuntansi"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__name
+msgid "# Document"
+msgstr "No. Dokumen"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__payslip_count
+msgid "# Payslip"
+msgstr "No. Slip Gaji"
+
+#. module: ssi_hr_payroll_batch
+#: code:addons/ssi_hr_payroll_batch/models/hr_payslip_batch_account_entry.py:0
+#, python-format
+msgid "%s / %s"
+msgstr "%s / %s"
+
+#. module: ssi_hr_payroll_batch
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_form
+msgid "<span class=\"o_form_label mx-3\"> to </span>"
+msgstr "<span class=\"o_form_label mx-3\"> sampai </span>"
+
+#. module: ssi_hr_payroll_batch
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_form
+msgid "<span class=\"o_stat_text\">Payslip</span>"
+msgstr "<span class=\"o_stat_text\">Slip Gaji</span>"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__account_entry_ids
+msgid "Account Entries"
+msgstr "Entri Akun"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__credit_account_id
+msgid "Account to credit for this aggregated salary rule."
+msgstr "Akun yang dikredit untuk aturan gaji agregat ini."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__debit_account_id
+msgid "Account to debit for this aggregated salary rule."
+msgstr "Akun yang didebit untuk aturan gaji agregat ini."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__accounting_method
+msgid "Accounting Method"
+msgstr "Metode Akuntansi"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__date
+msgid "Accounting date inherited from the batch."
+msgstr "Tanggal akuntansi yang diwarisi dari batch."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__journal_id
+msgid ""
+"Accounting journal for the batch-level journal entry. Required when "
+"Accounting Method is 'Journal at Batch'."
+msgstr "Jurnal akuntansi untuk entri jurnal tingkat batch. Wajib diisi bila Metode Akuntansi adalah 'Jurnal di Batch'."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__message_needaction
+msgid "Action Needed"
+msgstr "Perlu Tindakan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__active_approval_ids
+msgid "Active Approvals"
+msgstr "Persetujuan Aktif"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__active_approver_partner_ids
+msgid "Active Partners"
+msgstr "Mitra Aktif"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__active_approver_user_ids
+msgid "Active Users"
+msgstr "Pengguna Aktif"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__activity_ids
+msgid "Activities"
+msgstr "Aktivitas"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Dekorasi Pengecualian Aktivitas"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__activity_state
+msgid "Activity State"
+msgstr "Status Aktivitas"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Ikon Jenis Aktivitas"
+
+#. module: ssi_hr_payroll_batch
+#: code:addons/ssi_hr_payroll_batch/models/hr_payslip_batch.py:0
+#, python-format
+msgid "Adjustment Entry"
+msgstr "Entri Penyesuaian"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__account_entry_ids
+msgid ""
+"Aggregated (rule, partner) journal entries for this batch (only populated "
+"when Accounting Method is 'Journal at Batch')."
+msgstr "Entri jurnal agregat (aturan, mitra) untuk batch ini (hanya terisi bila Metode Akuntansi adalah 'Jurnal di Batch')."
+
+#. module: ssi_hr_payroll_batch
+#: model:res.groups,name:ssi_hr_payroll_batch.hr_payslip_batch_all_group
+msgid "All"
+msgstr "Semua"
+
+#. module: ssi_hr_payroll_batch
+#: model:res.groups,name:ssi_hr_payroll_batch.hr_payslip_batch_all_company_group
+msgid "All Company"
+msgstr "Seluruh Perusahaan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__allowed_analytic_account_ids
+msgid "Allowed Analytic Accounts"
+msgstr "Akun Analitik yang Diizinkan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__allowed_credit_usage_ids
+msgid "Allowed Credit Usages"
+msgstr "Penggunaan Kredit yang Diizinkan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__allowed_debit_usage_ids
+msgid "Allowed Debit Usages"
+msgstr "Penggunaan Debit yang Diizinkan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__allowed_employee_ids
+msgid "Allowed Employees"
+msgstr "Karyawan yang Diizinkan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__allowed_policy_template_ids
+msgid "Allowed Policy Templates"
+msgstr "Templat Kebijakan yang Diizinkan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__amount
+msgid "Amount"
+msgstr "Jumlah"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__analytic_account_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__analytic_account_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_search
+msgid "Analytic Account"
+msgstr "Akun Analitik"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__analytic_account_id
+msgid "Analytic account inherited from the batch."
+msgstr "Akun analitik yang diwarisi dari batch."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__analytic_account_id
+msgid "Analytic account used for journal items of payslips in this batch."
+msgstr "Akun analitik yang digunakan untuk item jurnal slip gaji dalam batch ini."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__allowed_analytic_account_ids
+msgid ""
+"Analytic accounts allowed on 'Analytic Account' as configured on the payslip"
+" type's M2O configurator."
+msgstr "Akun analitik yang diizinkan pada 'Akun Analitik' sesuai konfigurasi konfigurator M2O pada jenis slip gaji."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__approval_template_id
+msgid "Approval Configuration"
+msgstr "Konfigurasi Persetujuan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__approval_template_id
+msgid "Approval Template"
+msgstr "Templat Persetujuan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__approval_ids
+msgid "Approvals"
+msgstr "Persetujuan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__approve_ok
+msgid ""
+"Approve policy\n"
+"\n"
+"* If active user can see and execute 'Approve' button"
+msgstr ""
+"Kebijakan persetujuan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Setujui'"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__approved
+msgid "Approved"
+msgstr "Disetujui"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__message_attachment_count
+msgid "Attachment Count"
+msgstr "Jumlah Lampiran"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__date
+msgid "Batch Date"
+msgstr "Tanggal Batch"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__approve_ok
+msgid "Can Approve"
+msgstr "Dapat Menyetujui"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__cancel_ok
+msgid "Can Cancel"
+msgstr "Dapat Membatalkan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__confirm_ok
+msgid "Can Confirm"
+msgstr "Dapat Mengonfirmasi"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__done_ok
+msgid "Can Finished"
+msgstr "Dapat Diselesaikan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__manual_number_ok
+msgid "Can Input Manual Document Number"
+msgstr "Dapat Memasukkan Nomor Dokumen Secara Manual"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__reject_ok
+msgid "Can Reject"
+msgstr "Dapat Menolak"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__restart_ok
+msgid "Can Restart"
+msgstr "Dapat Memulai Ulang"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__restart_approval_ok
+msgid "Can Restart Approval"
+msgstr "Dapat Memulai Ulang Persetujuan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__open_ok
+msgid "Can Start"
+msgstr "Dapat Memulai"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__cancel_reason_id
+msgid "Cancel Reason"
+msgstr "Alasan Pembatalan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__cancel_ok
+msgid ""
+"Cancel policy\n"
+"\n"
+"* If active user can see and execute 'Cancel' button"
+msgstr ""
+"Kebijakan pembatalan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Batal'"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields.selection,name:ssi_hr_payroll_batch.selection__hr_payslip_batch__state__cancel
+msgid "Cancelled"
+msgstr "Dibatalkan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__company_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__company_id
+#: model:res.groups,name:ssi_hr_payroll_batch.hr_payslip_batch_company_group
+msgid "Company"
+msgstr "Perusahaan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__company_currency_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__company_currency_id
+msgid "Company Currency"
+msgstr "Mata Uang Perusahaan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__company_partner_id
+msgid "Company Partner"
+msgstr "Mitra Perusahaan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__company_currency_id
+msgid "Company currency inherited from the batch."
+msgstr "Mata uang perusahaan yang diwarisi dari batch."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__company_id
+msgid "Company inherited from the batch."
+msgstr "Perusahaan yang diwarisi dari batch."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__company_id
+msgid ""
+"Company that own the document\n"
+"\n"
+"* Automatically filled with user's company.\n"
+"  Default company can be changed"
+msgstr ""
+"Perusahaan pemilik dokumen\n"
+"\n"
+"* Otomatis diisi dengan perusahaan pengguna.\n"
+"  Perusahaan default dapat diubah"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__confirm_ok
+msgid ""
+"Confirm policy\n"
+"\n"
+"* If active user can see and execute 'Confirm' button"
+msgstr ""
+"Kebijakan konfirmasi\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Konfirmasi'"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__accounting_method
+msgid ""
+"Controls where the journal entry is created. 'Journal at Payslip' (default):"
+" each payslip creates its own entry. 'Journal at Batch': a single aggregated"
+" entry is created for the whole batch."
+msgstr "Mengatur tempat entri jurnal dibuat. 'Jurnal di Slip Gaji' (default): setiap slip gaji membuat entrinya sendiri. 'Jurnal di Batch': satu entri agregat dibuat untuk seluruh batch."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__create_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__create_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_import_payslip_batch_input__create_uid
+msgid "Created by"
+msgstr "Dibuat oleh"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__create_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__create_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_import_payslip_batch_input__create_date
+msgid "Created on"
+msgstr "Dibuat pada"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__credit_account_id
+msgid "Credit Account"
+msgstr "Akun Kredit"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__credit_move_line_id
+msgid "Credit Journal Item"
+msgstr "Item Jurnal Kredit"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__credit_usage_id
+msgid "Credit Usage"
+msgstr "Penggunaan Kredit"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__credit_move_line_id
+msgid "Credit move line created for this entry."
+msgstr "Baris jurnal kredit yang dibuat untuk entri ini."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__date
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_search
+msgid "Date"
+msgstr "Tanggal"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__date_end
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_search
+msgid "Date End"
+msgstr "Tanggal Berakhir"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__date_start
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_form
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_search
+msgid "Date Start"
+msgstr "Tanggal Mulai"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__date
+msgid "Date of the payslip batch."
+msgstr "Tanggal batch slip gaji."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__debit_account_id
+msgid "Debit Account"
+msgstr "Akun Debit"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__debit_move_line_id
+msgid "Debit Journal Item"
+msgstr "Item Jurnal Debit"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__debit_usage_id
+msgid "Debit Usage"
+msgstr "Penggunaan Debit"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__debit_move_line_id
+msgid "Debit move line created for this entry."
+msgstr "Baris jurnal debit yang dibuat untuk entri ini."
+
+#. module: ssi_hr_payroll_batch
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_input_import_view_form
+msgid "Discard"
+msgstr "Buang"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip__display_name
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__display_name
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__display_name
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_import_payslip_batch_input__display_name
+msgid "Display Name"
+msgstr "Nama Tampilan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields.selection,name:ssi_hr_payroll_batch.selection__hr_payslip_batch__state__done
+msgid "Done"
+msgstr "Selesai"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__done_ok
+msgid ""
+"Done policy\n"
+"\n"
+"* If active user can see and execute 'Done' button"
+msgstr ""
+"Kebijakan selesai\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Selesai'"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields.selection,name:ssi_hr_payroll_batch.selection__hr_payslip_batch__state__draft
+msgid "Draft"
+msgstr "Draf"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model,name:ssi_hr_payroll_batch.model_hr_payslip
+msgid "Employee Payslip"
+msgstr "Slip Gaji Karyawan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model,name:ssi_hr_payroll_batch.model_hr_payslip_batch
+msgid "Employee Payslip Batch"
+msgstr "Batch Slip Gaji Karyawan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__employee_ids
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_form
+msgid "Employees"
+msgstr "Karyawan"
+
+#. module: ssi_hr_payroll_batch
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_form
+msgid "Export Input"
+msgstr "Ekspor Input"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_import_payslip_batch_input__data
+msgid "File"
+msgstr "Berkas"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_import_payslip_batch_input__filename
+msgid "Filename"
+msgstr "Nama Berkas"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__message_follower_ids
+msgid "Followers"
+msgstr "Pengikut"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__message_channel_ids
+msgid "Followers (Channels)"
+msgstr "Pengikut (Saluran)"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Pengikut (Mitra)"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Ikon Font Awesome, mis. fa-tasks"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr "Catatan bebas yang dilampirkan pada dokumen, digunakan untuk keterangan atau informasi tambahan terkait transaksi."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip__id
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__id
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__id
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_import_payslip_batch_input__id
+msgid "ID"
+msgstr "ID"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__activity_exception_icon
+msgid "Icon"
+msgstr "Ikon"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Ikon untuk menandai aktivitas pengecualian."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__message_needaction
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__message_unread
+msgid "If checked, new messages require your attention."
+msgstr "Jika dicentang, pesan baru memerlukan perhatian Anda."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Jika dicentang, beberapa pesan mengalami kesalahan pengiriman."
+
+#. module: ssi_hr_payroll_batch
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_input_import_view_form
+msgid "Import"
+msgstr "Impor"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.actions.act_window,name:ssi_hr_payroll_batch.hr_payslip_batch_input_import_action
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_form
+msgid "Import Input"
+msgstr "Impor Input"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model,name:ssi_hr_payroll_batch.model_import_payslip_batch_input
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_input_import_view_form
+msgid "Import Payslip Batch Input"
+msgstr "Impor Input Batch Slip Gaji"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields.selection,name:ssi_hr_payroll_batch.selection__hr_payslip_batch__state__open
+msgid "In Progress"
+msgstr "Dalam Proses"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__message_is_follower
+msgid "Is Follower"
+msgstr "Adalah Pengikut"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__journal_id
+msgid "Journal"
+msgstr "Jurnal"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__move_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_form
+msgid "Journal Entry"
+msgstr "Entri Jurnal"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields.selection,name:ssi_hr_payroll_batch.selection__hr_payslip_batch__accounting_method__batch
+msgid "Journal at Batch"
+msgstr "Jurnal di Batch"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields.selection,name:ssi_hr_payroll_batch.selection__hr_payslip_batch__accounting_method__payslip
+msgid "Journal at Payslip"
+msgstr "Jurnal di Slip Gaji"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__move_id
+msgid "Journal entry of the parent batch."
+msgstr "Entri jurnal dari batch induk."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip____last_update
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch____last_update
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry____last_update
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_import_payslip_batch_input____last_update
+msgid "Last Modified on"
+msgstr "Terakhir Diubah pada"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__write_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__write_uid
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_import_payslip_batch_input__write_uid
+msgid "Last Updated by"
+msgstr "Terakhir Diperbarui oleh"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__write_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__write_date
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_import_payslip_batch_input__write_date
+msgid "Last Updated on"
+msgstr "Terakhir Diperbarui pada"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__message_main_attachment_id
+msgid "Main Attachment"
+msgstr "Lampiran Utama"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__manual_number_ok
+msgid ""
+"Manual number assignment policy\n"
+"\n"
+"* If active user can edit document number"
+msgstr ""
+"Kebijakan penetapan nomor manual\n"
+"\n"
+"* Jika aktif, pengguna dapat mengubah nomor dokumen"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__message_has_error
+msgid "Message Delivery error"
+msgstr "Kesalahan Pengiriman Pesan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__message_ids
+msgid "Messages"
+msgstr "Pesan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__move_line_credit_id
+msgid "Move Line Credit (Adjustment)"
+msgstr "Kredit Baris Jurnal (Penyesuaian)"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__move_line_debit_id
+msgid "Move Line Debit (Adjustment)"
+msgstr "Debit Baris Jurnal (Penyesuaian)"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Batas Waktu Aktivitas Saya"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__need_validation
+msgid "Need Validation"
+msgstr "Perlu Validasi"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Batas Waktu Aktivitas Berikutnya"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__activity_summary
+msgid "Next Activity Summary"
+msgstr "Ringkasan Aktivitas Berikutnya"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__activity_type_id
+msgid "Next Activity Type"
+msgstr "Jenis Aktivitas Berikutnya"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__next_approval_ids
+msgid "Next Approvals"
+msgstr "Persetujuan Berikutnya"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__note
+msgid "Note"
+msgstr "Catatan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Jumlah Tindakan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__message_has_error_counter
+msgid "Number of errors"
+msgstr "Jumlah kesalahan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__message_needaction_counter
+msgid "Number of messages which requires an action"
+msgstr "Jumlah pesan yang memerlukan tindakan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Jumlah pesan dengan kesalahan pengiriman"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__payslip_count
+msgid ""
+"Number of payslips generated for this batch. Used to display the payslip "
+"count on the 'Open Payslip' smart button."
+msgstr "Jumlah slip gaji yang dibuat untuk batch ini. Digunakan untuk menampilkan jumlah slip gaji pada tombol pintar 'Buka Slip Gaji'."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__message_unread_counter
+msgid "Number of unread messages"
+msgstr "Jumlah pesan yang belum dibaca"
+
+#. module: ssi_hr_payroll_batch
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_form
+msgid "Only employees who have salary structure can be selected!"
+msgstr "Hanya karyawan yang memiliki struktur gaji yang dapat dipilih!"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__partner_id
+msgid "Partner"
+msgstr "Mitra"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+"Mitra (res.partner) yang terhubung dengan perusahaan dokumen\n"
+"\n"
+"* Otomatis mengikuti 'company_id.partner_id'.\n"
+"* Digunakan untuk pelaporan/pencetakan dokumen yang memerlukan mitra tingkat\n"
+"  perusahaan, bukan mitra pengguna penanggung jawab."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__partner_id
+msgid ""
+"Partner for this journal line (from contributor or employee home address). "
+"Empty when no contributor is set on the rule."
+msgstr "Mitra untuk baris jurnal ini (dari kontributor atau alamat rumah karyawan). Kosong bila tidak ada kontributor pada aturan."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip__batch_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__batch_id
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_import_payslip_batch_input__batch_id
+#: model:ir.module.category,name:ssi_hr_payroll_batch.hr_payslip_batch_data_ownership_module_category
+#: model:ir.module.category,name:ssi_hr_payroll_batch.hr_payslip_batch_module_category
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_view_search
+msgid "Payslip Batch"
+msgstr "Batch Slip Gaji"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model,name:ssi_hr_payroll_batch.model_hr_payslip_batch_account_entry
+msgid "Payslip Batch Account Entry"
+msgstr "Entri Akun Batch Slip Gaji"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.actions.act_window,name:ssi_hr_payroll_batch.hr_payslip_batch_action
+#: model:ir.ui.menu,name:ssi_hr_payroll_batch.hr_payslip_batch_menu
+msgid "Payslip Batches"
+msgstr "Batch Slip Gaji"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__batch_id
+msgid "Payslip batch this aggregation entry belongs to."
+msgstr "Batch slip gaji tempat entri agregasi ini berada."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__payslip_ids
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_form
+msgid "Payslips"
+msgstr "Slip Gaji"
+
+#. module: ssi_hr_payroll_batch
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_form
+msgid "Period"
+msgstr "Periode"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__policy_template_id
+msgid "Policy Template"
+msgstr "Templat Kebijakan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__credit_usage_id
+msgid ""
+"Product usage type used to resolve the credit account of this payslip batch."
+msgstr "Jenis penggunaan produk yang digunakan untuk menentukan akun kredit batch slip gaji ini."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__debit_usage_id
+msgid ""
+"Product usage type used to resolve the debit account of this payslip batch."
+msgstr "Jenis penggunaan produk yang digunakan untuk menentukan akun debit batch slip gaji ini."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__allowed_credit_usage_ids
+msgid ""
+"Product usage types allowed on 'Credit Usage' as configured on the payslip "
+"type's M2O configurator."
+msgstr "Jenis penggunaan produk yang diizinkan pada 'Penggunaan Kredit' sesuai konfigurasi konfigurator M2O pada jenis slip gaji."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__allowed_debit_usage_ids
+msgid ""
+"Product usage types allowed on 'Debit Usage' as configured on the payslip "
+"type's M2O configurator."
+msgstr "Jenis penggunaan produk yang diizinkan pada 'Penggunaan Debit' sesuai konfigurasi konfigurator M2O pada jenis slip gaji."
+
+#. module: ssi_hr_payroll_batch
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_form
+msgid "Re-Compute"
+msgstr "Hitung Ulang"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__reject_ok
+msgid ""
+"Reject policy\n"
+"\n"
+"* If active user can see and execute 'Reject' button"
+msgstr ""
+"Kebijakan penolakan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Tolak'"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__rejected
+#: model:ir.model.fields.selection,name:ssi_hr_payroll_batch.selection__hr_payslip_batch__state__reject
+msgid "Rejected"
+msgstr "Ditolak"
+
+#. module: ssi_hr_payroll_batch
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_form
+msgid "Reload"
+msgstr "Muat Ulang"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__user_id
+msgid "Responsible"
+msgstr "Penanggung Jawab"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__activity_user_id
+msgid "Responsible User"
+msgstr "Pengguna Penanggung Jawab"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__restart_approval_ok
+msgid ""
+"Restart approval policy\n"
+"\n"
+"* If active user can see and execute 'Restart Approval' button"
+msgstr ""
+"Kebijakan mulai ulang persetujuan\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang Persetujuan'"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__restart_ok
+msgid ""
+"Restart policy\n"
+"\n"
+"* If active user can see and execute 'Restart' button"
+msgstr ""
+"Kebijakan mulai ulang\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang'"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__reviewer_id
+msgid "Reviewer"
+msgstr "Pemeriksa"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__rule_id
+msgid "Salary Rule"
+msgstr "Aturan Gaji"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__rule_id
+msgid "Salary rule that generated this aggregated amount."
+msgstr "Aturan gaji yang menghasilkan jumlah agregat ini."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_import_payslip_batch_input__data
+msgid ""
+"Spreadsheet (.xlsx) previously exported from this payslip batch, with the "
+"manual input amounts filled in."
+msgstr "Lembar kerja (.xlsx) yang sebelumnya diekspor dari batch slip gaji ini, dengan jumlah input manual yang sudah diisi."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__open_ok
+msgid ""
+"Start policy\n"
+"\n"
+"* If active user can see and execute 'Start' button"
+msgstr ""
+"Kebijakan mulai\n"
+"\n"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai'"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__state
+msgid "State"
+msgstr "Status"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Status berdasarkan aktivitas\n"
+"Terlambat: Tanggal jatuh tempo sudah lewat\n"
+"Hari ini: Tanggal aktivitas adalah hari ini\n"
+"Direncanakan: Aktivitas mendatang."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__amount
+msgid "Total aggregated amount for this (rule, partner) group."
+msgstr "Total jumlah agregat untuk kelompok (aturan, mitra) ini."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__name
+msgid ""
+"Transaction/document number\n"
+"\n"
+"* Unique indentifer of transaction\n"
+"* Leave '/' to automatically generate number\n"
+"* Change '/' into any number/identifier to manually assign number.\n"
+"  Manual number assignment can be done in 'Draft' state\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
+"* Transaction with number other than '/' can not be deleted."
+msgstr ""
+"Nomor transaksi/dokumen\n"
+"\n"
+"* Pengenal unik transaksi\n"
+"* Biarkan '/' agar nomor dibuat otomatis\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"  Penetapan nomor manual dapat dilakukan pada status 'Draf'\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Secara Manual' yang dapat menetapkan nomor secara manual.\n"
+"* Transaksi dengan nomor selain '/' tidak dapat dihapus."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__type_id
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_search
+msgid "Type"
+msgstr "Jenis"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Jenis aktivitas pengecualian pada rekaman."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__message_unread
+msgid "Unread Messages"
+msgstr "Pesan yang Belum Dibaca"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__message_unread_counter
+msgid "Unread Messages Counter"
+msgstr "Penghitung Pesan yang Belum Dibaca"
+
+#. module: ssi_hr_payroll_batch
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_input_import_view_form
+msgid ""
+"Upload the xlsx file exported from this payslip batch with the\n"
+"                        manual input amounts filled in. Only payslips in Draft state\n"
+"                        are updated; the header row must keep the original input codes."
+msgstr ""
+"Unggah berkas xlsx yang diekspor dari batch slip gaji ini dengan jumlah\n"
+"                        input manual yang sudah diisi. Hanya slip gaji berstatus Draf\n"
+"                        yang diperbarui; baris header harus tetap memakai kode input asli."
+
+#. module: ssi_hr_payroll_batch
+#: model:res.groups,name:ssi_hr_payroll_batch.hr_payslip_batch_user_group
+msgid "User"
+msgstr "Pengguna"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__user_id
+msgid ""
+"User that responsible for document\n"
+"\n"
+"* Create user can be different with responsible user\n"
+"* Automatically filled with user that initiate document creation.\n"
+"  Default responsible can be changed."
+msgstr ""
+"Pengguna yang bertanggung jawab atas dokumen\n"
+"\n"
+"* Pengguna pembuat dapat berbeda dengan pengguna penanggung jawab\n"
+"* Otomatis diisi dengan pengguna yang memulai pembuatan dokumen.\n"
+"  Penanggung jawab default dapat diubah."
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__reviewer_id
+msgid ""
+"User that responsible to review document\n"
+"\n"
+"* Unless it configured to approve reviewer does not equal to approver"
+msgstr ""
+"Pengguna yang bertanggung jawab memeriksa dokumen\n"
+"\n"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__active_approver_user_ids
+msgid "Users that can approve/reject document"
+msgstr "Pengguna yang dapat menyetujui/menolak dokumen"
+
+#. module: ssi_hr_payroll_batch
+#: model:res.groups,name:ssi_hr_payroll_batch.hr_payslip_batch_validator_group
+msgid "Validator"
+msgstr "Validator"
+
+#. module: ssi_hr_payroll_batch
+#: model:res.groups,name:ssi_hr_payroll_batch.hr_payslip_batch_viewer_group
+msgid "Viewer"
+msgstr "Penampil"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields.selection,name:ssi_hr_payroll_batch.selection__hr_payslip_batch__state__confirm
+msgid "Waiting for Approval"
+msgstr "Menunggu Persetujuan"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__website_message_ids
+msgid "Website Messages"
+msgstr "Pesan Situs Web"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__website_message_ids
+msgid "Website communication history"
+msgstr "Riwayat komunikasi situs web"
+
+#. module: ssi_hr_payroll_batch
+#: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
+"Status alur kerja dokumen\n"
+"\n"
+"* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
+"* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul mixin\n"
+"  turunan (seperti mixin konfirmasi/selesai/batal) melalui 'selection_add'."
