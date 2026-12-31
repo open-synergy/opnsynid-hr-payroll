@@ -1,6 +1,6 @@
 # Create Employee Payslip
 
-> **Module:** ssi_hr_payroll_documenso_signing
+> **Module:** `ssi_hr_payroll_documenso_signing`
 >
 > **Extends:** ssi_hr_payroll — model `hr.payslip`, action `01-create`
 
