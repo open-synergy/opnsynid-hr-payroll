@@ -1,6 +1,6 @@
 # Print Salary Summary Report of Employee Payslip Batch
 
-> **Module:** ssi_hr_payroll_batch_summary_report\
+> **Module:** `ssi_hr_payroll_batch_summary_report`\
 > **Model:** `hr.payslip_batch`\
 > **Menu:** Human Resource > Payroll > Payslip Batches\
 > **Actor:** user in group `Payslip Batch / User`\
