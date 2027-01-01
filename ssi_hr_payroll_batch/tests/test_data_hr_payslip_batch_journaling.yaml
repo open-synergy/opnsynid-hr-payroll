@@ -353,6 +353,16 @@ scenarios:
         method: "action_compute_payslip"
         as_user: "base.user_admin"
 
+      - step: "Find the payslip generated for this batch"
+        action: "search"
+        model: "hr.payslip"
+        domain:
+          - - "batch_id"
+            - "="
+            - "REC: batch.id"
+        save_as: "payslip"
+        expect_count: 1
+
       - step: "Confirm batch"
         action: "call"
         target: "batch"
@@ -360,6 +370,24 @@ scenarios:
         as_user: "base.user_admin"
         context:
           bypass_policy_check: true
+
+      - step: "Assert batch confirmed before approval"
+        action: "assert"
+        target: "batch"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
+
+      - step: "Assert payslip confirmed before batch approval"
+        action: "assert"
+        target: "payslip"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "confirm"
 
       - step: "Approve batch to done"
         action: "call"
@@ -391,6 +419,15 @@ scenarios:
         save_as: "existing_move"
         expect_count: 1
 
+      - step: "Assert payslip done before batch cancel"
+        action: "assert"
+        target: "payslip"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "done"
+
       - step: "Cancel batch"
         action: "call"
         target: "batch"
@@ -414,6 +451,28 @@ scenarios:
             type: "o2m"
             check: "count"
             expected_count: 0
+
+      - step: "Assert payslip cancelled and still linked to batch"
+        action: "assert"
+        target: "payslip"
+        refresh: true
+        asserts:
+          state:
+            type: "value"
+            expected: "cancel"
+          batch_id:
+            type: "m2o"
+            expected: "REC: batch"
+
+      - step: "Assert the payslip was not deleted by the batch cancel"
+        action: "search"
+        model: "hr.payslip"
+        domain:
+          - - "batch_id"
+            - "="
+            - "REC: batch.id"
+        save_as: "kept_payslip"
+        expect_count: 1
 
       - step: "Assert the account.move record no longer exists"
         action: "search"
