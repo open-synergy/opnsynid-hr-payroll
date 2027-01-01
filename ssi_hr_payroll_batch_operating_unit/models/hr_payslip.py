@@ -29,18 +29,23 @@ class HrPayslip(models.Model):  # pylint: disable=too-few-public-methods
         for document in self.sudo():
             if not document._check_payslip_batch_operating_unit_condition():
                 # pylint: disable=consider-using-f-string
-                error_message = """
+                error_message = (
+                    _(
+                        """
 Context: Check payslip operating unit consistency with batch
 Database ID: %s
 Problem: Payslip operating unit (%s) does not match batch operating unit (%s)
 Solution: Ensure the payslip operating unit is the same as the batch operating unit
-""" % (
-                    document.id,
-                    document.operating_unit_id.name,
-                    document.batch_id.operating_unit_id.name,
+"""
+                    )
+                    % (
+                        document.id,
+                        document.operating_unit_id.name,
+                        document.batch_id.operating_unit_id.name,
+                    )
                 )
                 # pylint: enable=consider-using-f-string
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)
 
     def _check_payslip_batch_operating_unit_condition(self):
         """Return whether this payslip's OU matches its batch's OU.
