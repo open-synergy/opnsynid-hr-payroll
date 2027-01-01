@@ -1,6 +1,6 @@
 # Create Employee Payslip
 
-> **Module:** ssi_hr_payroll_work_log
+> **Module:** `ssi_hr_payroll_work_log`
 >
 > **Extends:** ssi_hr_payroll — model `hr.payslip`, action `01-create`
 
