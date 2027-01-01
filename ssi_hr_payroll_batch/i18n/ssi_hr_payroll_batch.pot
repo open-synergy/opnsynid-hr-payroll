@@ -187,6 +187,11 @@ msgid "Account to debit for this aggregated salary rule."
 msgstr ""
 
 #. module: ssi_hr_payroll_batch
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_form
+msgid "Accounting"
+msgstr ""
+
+#. module: ssi_hr_payroll_batch
 #: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__accounting_method
 msgid "Accounting Method"
 msgstr ""
@@ -705,7 +710,6 @@ msgstr ""
 
 #. module: ssi_hr_payroll_batch
 #: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__move_id
-#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_form
 msgid "Journal Entry"
 msgstr ""
 
