@@ -58,13 +58,15 @@ class ImportPayslipBatchInput(models.TransientModel):
         """
         self.ensure_one()
         if load_workbook is None:
-            error_message = _(
-                """
+            error_message = (
+                _(
+                    """
 Context: Import payslip batch input
 Database ID: %s
 Problem: Python library 'openpyxl' is not available
 Solution: Install the 'openpyxl' library on the Odoo server
 """
+                )
                 % (self.id)
             )
             raise UserError(error_message)
@@ -74,13 +76,15 @@ Solution: Install the 'openpyxl' library on the Odoo server
                 io.BytesIO(content), read_only=True, data_only=True
             )
         except Exception as error:
-            error_message = _(
-                """
+            error_message = (
+                _(
+                    """
 Context: Import payslip batch input
 Database ID: %s
 Problem: The uploaded file is not a valid xlsx spreadsheet (%s)
 Solution: Upload the xlsx file exported from this payslip batch
 """
+                )
                 % (self.id, error)
             )
             raise UserError(error_message)
@@ -88,13 +92,15 @@ Solution: Upload the xlsx file exported from this payslip batch
         rows = list(sheet.iter_rows(values_only=True))
         workbook.close()
         if not rows:
-            error_message = _(
-                """
+            error_message = (
+                _(
+                    """
 Context: Import payslip batch input
 Database ID: %s
 Problem: The uploaded spreadsheet is empty
 Solution: Upload the xlsx file exported from this payslip batch
 """
+                )
                 % (self.id)
             )
             raise UserError(error_message)
@@ -132,14 +138,16 @@ Solution: Upload the xlsx file exported from this payslip batch
             if not obj_input_type.search([("code", "=", code)], limit=1):
                 unknown_codes.append(code)
         if unknown_codes:
-            error_message = _(
-                """
+            error_message = (
+                _(
+                    """
 Context: Import payslip batch input
 Database ID: %s
 Problem: Unknown input code(s) in spreadsheet header: %s
 Solution: Use the xlsx file exported from this payslip batch without changing
 the header row
 """
+                )
                 % (self.id, ", ".join(unknown_codes))
             )
             raise UserError(error_message)
@@ -158,24 +166,28 @@ the header row
             lambda record: record.id == payslip_id
         )
         if not payslip:
-            error_message = _(
-                """
+            error_message = (
+                _(
+                    """
 Context: Import payslip batch input
 Database ID: %s
 Problem: Payslip ID %s does not belong to this payslip batch
 Solution: Use the xlsx file exported from this payslip batch
 """
+                )
                 % (self.id, payslip_id)
             )
             raise UserError(error_message)
         if payslip.state != "draft":
-            error_message = _(
-                """
+            error_message = (
+                _(
+                    """
 Context: Import payslip batch input
 Database ID: %s
 Problem: Payslip %s is not in Draft state and cannot be edited
 Solution: Only import inputs while every payslip is still in Draft state
 """
+                )
                 % (self.id, payslip.display_name)
             )
             raise UserError(error_message)

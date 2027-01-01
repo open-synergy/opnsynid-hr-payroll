@@ -27,6 +27,7 @@ Work Instruction
 * `Print Employee Payslip Batch <docs/hr_payslip_batch/18-print.html>`_
 * `Reload Policy Template of Employee Payslip Batch <docs/hr_payslip_batch/19-reload-policy-template.html>`_
 * `Troubleshoot — Employee Payslip Batch <docs/hr_payslip_batch/troubleshoot.html>`_
+* `Payslip Batch Field on Employee Payslip <docs/hr_payslip/01-create.html>`_
 
 
 Installation

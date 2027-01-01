@@ -19,8 +19,8 @@ salary structure assigned.
 **Cause:** **Accounting Method** is set to _Journal at Batch_ but no **Journal** is
 selected.
 
-**Solution:** Select a journal in the **Journal** field, or change the **Accounting
-Method** to _Journal at Payslip_.
+**Solution:** On the **Accounting** tab, select a journal in the **Journal** field, or
+change the **Accounting Method** to _Journal at Payslip_.
 
 ---
 

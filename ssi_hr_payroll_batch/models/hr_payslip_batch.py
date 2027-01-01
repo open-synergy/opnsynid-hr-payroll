@@ -712,13 +712,15 @@ Solution: Set a journal on the batch, or change the Accounting Method to 'Journa
         res = _super.action_open()
         for document in self.sudo():
             if not document._check_employee_ids():
-                error_message = _(
-                    """
+                error_message = (
+                    _(
+                        """
                 Context: Start payslip batch
                 Database ID: %s
                 Problem: No employees selected
                 Solution: Select employees
                 """
+                    )
                     % (document.id)
                 )
                 raise UserError(error_message)

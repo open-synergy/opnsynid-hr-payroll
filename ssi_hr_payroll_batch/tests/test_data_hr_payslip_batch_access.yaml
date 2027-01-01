@@ -1,0 +1,457 @@
+options:
+  auto_refresh: true
+
+scenarios:
+  - name: "Payslip batch Data Ownership and record rules"
+    steps:
+      - step: "Company A"
+        action: "create"
+        model: "res.company"
+        save_as: "company_a"
+        values:
+          name: "Ownership Company A"
+
+      - step: "Company B"
+        action: "create"
+        model: "res.company"
+        save_as: "company_b"
+        values:
+          name: "Ownership Company B"
+
+      - step: "Company user"
+        action: "create"
+        model: "res.users"
+        save_as: "user_company"
+        values:
+          name: "Ownership Company user"
+          login: "ownership_company@example.com"
+          company_id: "EVAL: registry['company_a'].id"
+          company_ids:
+            - [6, 0, ["EVAL: registry['company_a'].id"]]
+          groups_id:
+            - [
+                6,
+                0,
+                [
+                  "REF: ssi_hr_payroll_batch.hr_payslip_batch_viewer_group",
+                  "REF: ssi_hr_payroll_batch.hr_payslip_batch_company_group",
+                  "REF: base.group_user",
+                ],
+              ]
+
+      - step: "All Company user"
+        action: "create"
+        model: "res.users"
+        save_as: "user_all_company"
+        values:
+          name: "Ownership All Company user"
+          login: "ownership_all_company@example.com"
+          company_id: "EVAL: registry['company_a'].id"
+          company_ids:
+            - [6, 0, ["EVAL: registry['company_a'].id"]]
+          groups_id:
+            - [
+                6,
+                0,
+                [
+                  "REF: ssi_hr_payroll_batch.hr_payslip_batch_viewer_group",
+                  "REF: ssi_hr_payroll_batch.hr_payslip_batch_all_company_group",
+                  "REF: base.group_user",
+                ],
+              ]
+
+      - step: "All user"
+        action: "create"
+        model: "res.users"
+        save_as: "user_all"
+        values:
+          name: "Ownership All user"
+          login: "ownership_all@example.com"
+          company_id: "EVAL: registry['company_a'].id"
+          company_ids:
+            - [6, 0, ["EVAL: registry['company_a'].id"]]
+          groups_id:
+            - [
+                6,
+                0,
+                [
+                  "REF: ssi_hr_payroll_batch.hr_payslip_batch_viewer_group",
+                  "REF: ssi_hr_payroll_batch.hr_payslip_batch_all_group",
+                  "REF: base.group_user",
+                ],
+              ]
+
+      - step: "Viewer only"
+        action: "create"
+        model: "res.users"
+        save_as: "user_viewer"
+        values:
+          name: "Ownership Viewer only"
+          login: "ownership_viewer@example.com"
+          company_id: "EVAL: registry['company_a'].id"
+          company_ids:
+            - [6, 0, ["EVAL: registry['company_a'].id"]]
+          groups_id:
+            - [
+                6,
+                0,
+                [
+                  "REF: ssi_hr_payroll_batch.hr_payslip_batch_viewer_group",
+                  "REF: base.group_user",
+                ],
+              ]
+
+      - step: "Portal user"
+        action: "create"
+        model: "res.users"
+        save_as: "user_portal"
+        values:
+          name: "Ownership Portal user"
+          login: "ownership_portal@example.com"
+          groups_id:
+            - [6, 0, ["REF: base.group_portal"]]
+
+      - step: "Employee user"
+        action: "create"
+        model: "res.users"
+        save_as: "user_employee"
+        values:
+          name: "Ownership Employee"
+          login: "ownership_employee@example.com"
+          groups_id:
+            - [6, 0, ["REF: base.group_user"]]
+
+      - step: "Expense account type"
+        action: "ref"
+        xml_id: "account.data_account_type_expenses"
+        save_as: "expense_type"
+
+      - step: "Account OWN_DB"
+        action: "create"
+        model: "account.account"
+        save_as: "debit_account"
+        values:
+          name: "OWN_DB"
+          code: "OWN_DB"
+          user_type_id: "EVAL: registry['expense_type'].id"
+
+      - step: "Account OWN_CR"
+        action: "create"
+        model: "account.account"
+        save_as: "credit_account"
+        values:
+          name: "OWN_CR"
+          code: "OWN_CR"
+          user_type_id: "EVAL: registry['expense_type'].id"
+
+      - step: "Journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "journal"
+        values:
+          name: "Ownership Journal"
+          code: "OWNJ"
+          type: "general"
+
+      - step: "Rule category"
+        action: "create"
+        model: "hr.salary_rule_category"
+        save_as: "category"
+        values:
+          name: "Ownership Category"
+          code: "OWNCAT"
+
+      - step: "Salary rule"
+        action: "create"
+        model: "hr.salary_rule"
+        save_as: "rule"
+        values:
+          name: "Ownership Rule"
+          code: "OWNRULE"
+          category_id: "EVAL: registry['category'].id"
+          debit_account_id: "EVAL: registry['debit_account'].id"
+          credit_account_id: "EVAL: registry['credit_account'].id"
+          condition_python: "result = True"
+          amount_python: "result = 100.0"
+
+      - step: "Salary structure"
+        action: "create"
+        model: "hr.salary_structure"
+        save_as: "structure"
+        values:
+          name: "Ownership Structure"
+          code: "OWNSTR"
+          rule_ids:
+            - "EVAL: registry['rule'].id"
+
+      - step: "Payslip type"
+        action: "create"
+        model: "hr.payslip_type"
+        save_as: "payslip_type"
+        values:
+          name: "Ownership Type"
+          code: "OWNTYPE"
+          journal_id: "EVAL: registry['journal'].id"
+
+      - step: "Batch batch_a"
+        action: "create"
+        model: "hr.payslip_batch"
+        save_as: "batch_a"
+        context:
+          default_operating_unit_id: false
+        values:
+          type_id: "EVAL: registry['payslip_type'].id"
+          user_id: "REF: base.user_admin"
+          date_start: "2024-08-01"
+          date_end: "2024-08-31"
+          date: "2024-08-31"
+          company_id: "EVAL: registry['company_a'].id"
+
+      - step: "Batch batch_b"
+        action: "create"
+        model: "hr.payslip_batch"
+        save_as: "batch_b"
+        context:
+          default_operating_unit_id: false
+        values:
+          type_id: "EVAL: registry['payslip_type'].id"
+          user_id: "REF: base.user_admin"
+          date_start: "2024-08-01"
+          date_end: "2024-08-31"
+          date: "2024-08-31"
+          company_id: "EVAL: registry['company_b'].id"
+
+      - step: "Batch batch_own"
+        action: "create"
+        model: "hr.payslip_batch"
+        save_as: "batch_own"
+        context:
+          default_operating_unit_id: false
+        values:
+          type_id: "EVAL: registry['payslip_type'].id"
+          user_id: "EVAL: registry['user_viewer'].id"
+          date_start: "2024-08-01"
+          date_end: "2024-08-31"
+          date: "2024-08-31"
+          company_id: "EVAL: registry['company_b'].id"
+
+      - step: "Batch batch_main"
+        action: "create"
+        model: "hr.payslip_batch"
+        save_as: "batch_main"
+        context:
+          default_operating_unit_id: false
+        values:
+          type_id: "EVAL: registry['payslip_type'].id"
+          user_id: "REF: base.user_admin"
+          date_start: "2024-08-01"
+          date_end: "2024-08-31"
+          date: "2024-08-31"
+
+      - step: "Account entry of batch_a"
+        action: "create"
+        model: "hr.payslip_batch_account_entry"
+        save_as: "entry_a"
+        values:
+          batch_id: "EVAL: registry['batch_a'].id"
+          rule_id: "EVAL: registry['rule'].id"
+
+      - step: "Account entry of batch_b"
+        action: "create"
+        model: "hr.payslip_batch_account_entry"
+        save_as: "entry_b"
+        values:
+          batch_id: "EVAL: registry['batch_b'].id"
+          rule_id: "EVAL: registry['rule'].id"
+
+      - step: "Account entry of batch_own"
+        action: "create"
+        model: "hr.payslip_batch_account_entry"
+        save_as: "entry_own"
+        values:
+          batch_id: "EVAL: registry['batch_own'].id"
+          rule_id: "EVAL: registry['rule'].id"
+
+      - step: "Employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee"
+        values:
+          name: "Ownership Employee"
+          user_id: "EVAL: registry['user_employee'].id"
+
+      - step: "Payslip from somebody else's batch"
+        action: "create"
+        model: "hr.payslip"
+        save_as: "payslip"
+        context:
+          default_operating_unit_id: false
+        values:
+          employee_id: "EVAL: registry['employee'].id"
+          type_id: "EVAL: registry['payslip_type'].id"
+          structure_id: "EVAL: registry['structure'].id"
+          journal_id: "EVAL: registry['journal'].id"
+          batch_id: "EVAL: registry['batch_main'].id"
+          date_start: "2024-08-01"
+          date_end: "2024-08-31"
+          date: "2024-08-31"
+
+      - step: "Company user reads own company batch"
+        action: "search"
+        model: "hr.payslip_batch"
+        as_user: "user_company"
+        domain:
+          - ["id", "in", ["EVAL: registry['batch_a'].id"]]
+        save_as: "found"
+        expect_count: 1
+
+      - step: "Company user is denied other company batch"
+        action: "search"
+        model: "hr.payslip_batch"
+        as_user: "user_company"
+        domain:
+          - ["id", "in", ["EVAL: registry['batch_b'].id"]]
+        save_as: "found"
+        expect_count: 0
+
+      - step: "Company user reads own company entry"
+        action: "search"
+        model: "hr.payslip_batch_account_entry"
+        as_user: "user_company"
+        domain:
+          - ["id", "in", ["EVAL: registry['entry_a'].id"]]
+        save_as: "found"
+        expect_count: 1
+
+      - step: "Company user is denied other company entry"
+        action: "search"
+        model: "hr.payslip_batch_account_entry"
+        as_user: "user_company"
+        domain:
+          - ["id", "in", ["EVAL: registry['entry_b'].id"]]
+        save_as: "found"
+        expect_count: 0
+
+      - step: "All Company user reads own company batch"
+        action: "search"
+        model: "hr.payslip_batch"
+        as_user: "user_all_company"
+        domain:
+          - ["id", "in", ["EVAL: registry['batch_a'].id"]]
+        save_as: "found"
+        expect_count: 1
+
+      - step: "All Company user is denied other company batch"
+        action: "search"
+        model: "hr.payslip_batch"
+        as_user: "user_all_company"
+        domain:
+          - ["id", "in", ["EVAL: registry['batch_b'].id"]]
+        save_as: "found"
+        expect_count: 0
+
+      - step: "All Company user reads own company entry"
+        action: "search"
+        model: "hr.payslip_batch_account_entry"
+        as_user: "user_all_company"
+        domain:
+          - ["id", "in", ["EVAL: registry['entry_a'].id"]]
+        save_as: "found"
+        expect_count: 1
+
+      - step: "All Company user is denied other company entry"
+        action: "search"
+        model: "hr.payslip_batch_account_entry"
+        as_user: "user_all_company"
+        domain:
+          - ["id", "in", ["EVAL: registry['entry_b'].id"]]
+        save_as: "found"
+        expect_count: 0
+
+      - step: "All user reads both companies batch"
+        action: "search"
+        model: "hr.payslip_batch"
+        as_user: "user_all"
+        domain:
+          - [
+              "id",
+              "in",
+              ["EVAL: registry['batch_a'].id", "EVAL: registry['batch_b'].id"],
+            ]
+        save_as: "found"
+        expect_count: 2
+
+      - step: "Viewer reads own batch"
+        action: "search"
+        model: "hr.payslip_batch"
+        as_user: "user_viewer"
+        domain:
+          - ["id", "in", ["EVAL: registry['batch_own'].id"]]
+        save_as: "found"
+        expect_count: 1
+
+      - step: "Viewer is denied another's batch"
+        action: "search"
+        model: "hr.payslip_batch"
+        as_user: "user_viewer"
+        domain:
+          - ["id", "in", ["EVAL: registry['batch_a'].id"]]
+        save_as: "found"
+        expect_count: 0
+
+      - step: "All user reads both companies entry"
+        action: "search"
+        model: "hr.payslip_batch_account_entry"
+        as_user: "user_all"
+        domain:
+          - [
+              "id",
+              "in",
+              ["EVAL: registry['entry_a'].id", "EVAL: registry['entry_b'].id"],
+            ]
+        save_as: "found"
+        expect_count: 2
+
+      - step: "Viewer reads own entry"
+        action: "search"
+        model: "hr.payslip_batch_account_entry"
+        as_user: "user_viewer"
+        domain:
+          - ["id", "in", ["EVAL: registry['entry_own'].id"]]
+        save_as: "found"
+        expect_count: 1
+
+      - step: "Viewer is denied another's entry"
+        action: "search"
+        model: "hr.payslip_batch_account_entry"
+        as_user: "user_viewer"
+        domain:
+          - ["id", "in", ["EVAL: registry['entry_a'].id"]]
+        save_as: "found"
+        expect_count: 0
+
+      - step: "Portal user reads no batch"
+        action: "search"
+        model: "hr.payslip_batch"
+        as_user: "user_portal"
+        domain:
+          - [
+              "id",
+              "in",
+              [
+                "EVAL: registry['batch_a'].id",
+                "EVAL: registry['batch_b'].id",
+                "EVAL: registry['batch_main'].id",
+              ],
+            ]
+        save_as: "found"
+        expect_count: 0
+
+      - step: "Employee reads own payslip"
+        action: "search"
+        model: "hr.payslip"
+        as_user: "user_employee"
+        domain:
+          - ["id", "in", ["EVAL: registry['payslip'].id"]]
+        save_as: "found"
+        expect_count: 1

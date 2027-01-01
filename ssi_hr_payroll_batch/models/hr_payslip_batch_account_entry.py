@@ -2,7 +2,8 @@
 # Copyright 2026 PT. Simetri Sinergi Indonesia
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl-3.0-standalone.html).
 
-from odoo import _, fields, models
+from odoo import _, api, fields, models
+from odoo.osv import expression
 
 
 class HrPayslipBatchAccountEntry(models.Model):
@@ -220,3 +221,39 @@ class HrPayslipBatchAccountEntry(models.Model):
             )
             result.append((record.id, name))
         return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search entries by batch name or salary rule name.
+
+        The entry has no ``name`` field, so without this override typing
+        in a many2one would not filter anything. Empty names and negative
+        operators are delegated to the core implementation.
+
+        :param name: text typed by the user
+        :param args: extra search domain
+        :param operator: comparison operator applied to both names
+        :param limit: maximum number of records returned
+        :param name_get_uid: user used to check access rights
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [
+            "|",
+            ("batch_id.name", operator, name),
+            ("rule_id.name", operator, name),
+        ]
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
