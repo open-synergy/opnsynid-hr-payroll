@@ -7,12 +7,13 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
-"Language-Team: \n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/opnsynid-hr-"
+"payroll-14/ssi_hr_payroll_batch/id/>\n"
+"Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Language: id\n"
 
 #. module: ssi_hr_payroll_batch
 #: code:addons/ssi_hr_payroll_batch/models/hr_payslip_batch.py:0
@@ -40,14 +41,16 @@ msgid ""
 "Context: Create balance adjustment for payslip batch\n"
 "Database ID: %s\n"
 "Problem: Journal '%s' has no default account configured\n"
-"Solution: Set a default account on the journal, or configure it via the accounting journal settings\n"
+"Solution: Set a default account on the journal, or configure it via the "
+"accounting journal settings\n"
 "                "
 msgstr ""
 "\n"
 "Konteks: Membuat penyesuaian saldo untuk batch slip gaji\n"
 "ID Database: %s\n"
 "Masalah: Jurnal '%s' belum memiliki akun default\n"
-"Solusi: Atur akun default pada jurnal, atau konfigurasikan melalui pengaturan jurnal akuntansi\n"
+"Solusi: Atur akun default pada jurnal, atau konfigurasikan melalui "
+"pengaturan jurnal akuntansi\n"
 "                "
 
 #. module: ssi_hr_payroll_batch
@@ -138,14 +141,16 @@ msgid ""
 "Context: Import payslip batch input\n"
 "Database ID: %s\n"
 "Problem: Unknown input code(s) in spreadsheet header: %s\n"
-"Solution: Use the xlsx file exported from this payslip batch without changing\n"
+"Solution: Use the xlsx file exported from this payslip batch without "
+"changing\n"
 "the header row\n"
 msgstr ""
 "\n"
 "Konteks: Impor input batch slip gaji\n"
 "ID Database: %s\n"
 "Masalah: Kode input tidak dikenal pada header lembar kerja: %s\n"
-"Solusi: Gunakan berkas xlsx yang diekspor dari batch slip gaji ini tanpa mengubah\n"
+"Solusi: Gunakan berkas xlsx yang diekspor dari batch slip gaji ini tanpa "
+"mengubah\n"
 "baris header\n"
 
 #. module: ssi_hr_payroll_batch
@@ -155,14 +160,16 @@ msgid ""
 "\n"
 "Context: Payslip workflow action '%s'\n"
 "Database ID: %s\n"
-"Problem: This payslip belongs to a batch and cannot be processed individually\n"
+"Problem: This payslip belongs to a batch and cannot be processed "
+"individually\n"
 "Solution: Use the payslip batch workflow to drive payslip state changes\n"
 "                "
 msgstr ""
 "\n"
 "Konteks: Aksi alur kerja slip gaji '%s'\n"
 "ID Database: %s\n"
-"Masalah: Slip gaji ini merupakan bagian dari batch dan tidak dapat diproses secara terpisah\n"
+"Masalah: Slip gaji ini merupakan bagian dari batch dan tidak dapat diproses "
+"secara terpisah\n"
 "Solusi: Gunakan alur kerja batch slip gaji untuk mengubah status slip gaji\n"
 "                "
 
@@ -174,14 +181,16 @@ msgid ""
 "Context: Process payslip batch to done\n"
 "Database ID: %s\n"
 "Problem: %d payslip(s) could not be transitioned to done state\n"
-"Solution: Check the individual payslip state, approval configuration, and required fields\n"
+"Solution: Check the individual payslip state, approval configuration, and "
+"required fields\n"
 "                "
 msgstr ""
 "\n"
 "Konteks: Memproses batch slip gaji menjadi selesai\n"
 "ID Database: %s\n"
 "Masalah: %d slip gaji tidak dapat dialihkan ke status selesai\n"
-"Solusi: Periksa status masing-masing slip gaji, konfigurasi persetujuan, dan field yang wajib diisi\n"
+"Solusi: Periksa status masing-masing slip gaji, konfigurasi persetujuan, dan "
+"field yang wajib diisi\n"
 "                "
 
 #. module: ssi_hr_payroll_batch
@@ -192,14 +201,16 @@ msgid ""
 "Context: Validate payslip batch accounting configuration\n"
 "Database ID: %s\n"
 "Problem: Journal is required when Accounting Method is 'Journal at Batch'\n"
-"Solution: Set a journal on the batch, or change the Accounting Method to 'Journal at Payslip'\n"
+"Solution: Set a journal on the batch, or change the Accounting Method to "
+"'Journal at Payslip'\n"
 "                    "
 msgstr ""
 "\n"
 "Konteks: Memvalidasi konfigurasi akuntansi batch slip gaji\n"
 "ID Database: %s\n"
 "Masalah: Jurnal wajib diisi bila Metode Akuntansi adalah 'Jurnal di Batch'\n"
-"Solusi: Atur jurnal pada batch, atau ubah Metode Akuntansi menjadi 'Jurnal di Slip Gaji'\n"
+"Solusi: Atur jurnal pada batch, atau ubah Metode Akuntansi menjadi 'Jurnal "
+"di Slip Gaji'\n"
 "                    "
 
 #. module: ssi_hr_payroll_batch
@@ -249,6 +260,13 @@ msgid "Account to debit for this aggregated salary rule."
 msgstr "Akun yang didebit untuk aturan gaji agregat ini."
 
 #. module: ssi_hr_payroll_batch
+#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_form
+#, fuzzy
+#| msgid "Accounting Method"
+msgid "Accounting"
+msgstr "Metode Akuntansi"
+
+#. module: ssi_hr_payroll_batch
 #: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__accounting_method
 msgid "Accounting Method"
 msgstr "Metode Akuntansi"
@@ -263,7 +281,9 @@ msgstr "Tanggal akuntansi yang diwarisi dari batch."
 msgid ""
 "Accounting journal for the batch-level journal entry. Required when "
 "Accounting Method is 'Journal at Batch'."
-msgstr "Jurnal akuntansi untuk entri jurnal tingkat batch. Wajib diisi bila Metode Akuntansi adalah 'Jurnal di Batch'."
+msgstr ""
+"Jurnal akuntansi untuk entri jurnal tingkat batch. Wajib diisi bila Metode "
+"Akuntansi adalah 'Jurnal di Batch'."
 
 #. module: ssi_hr_payroll_batch
 #: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__message_needaction
@@ -316,7 +336,9 @@ msgstr "Entri Penyesuaian"
 msgid ""
 "Aggregated (rule, partner) journal entries for this batch (only populated "
 "when Accounting Method is 'Journal at Batch')."
-msgstr "Entri jurnal agregat (aturan, mitra) untuk batch ini (hanya terisi bila Metode Akuntansi adalah 'Jurnal di Batch')."
+msgstr ""
+"Entri jurnal agregat (aturan, mitra) untuk batch ini (hanya terisi bila "
+"Metode Akuntansi adalah 'Jurnal di Batch')."
 
 #. module: ssi_hr_payroll_batch
 #: model:res.groups,name:ssi_hr_payroll_batch.hr_payslip_batch_all_group
@@ -373,14 +395,17 @@ msgstr "Akun analitik yang diwarisi dari batch."
 #. module: ssi_hr_payroll_batch
 #: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__analytic_account_id
 msgid "Analytic account used for journal items of payslips in this batch."
-msgstr "Akun analitik yang digunakan untuk item jurnal slip gaji dalam batch ini."
+msgstr ""
+"Akun analitik yang digunakan untuk item jurnal slip gaji dalam batch ini."
 
 #. module: ssi_hr_payroll_batch
 #: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__allowed_analytic_account_ids
 msgid ""
-"Analytic accounts allowed on 'Analytic Account' as configured on the payslip"
-" type's M2O configurator."
-msgstr "Akun analitik yang diizinkan pada 'Akun Analitik' sesuai konfigurasi konfigurator M2O pada jenis slip gaji."
+"Analytic accounts allowed on 'Analytic Account' as configured on the payslip "
+"type's M2O configurator."
+msgstr ""
+"Akun analitik yang diizinkan pada 'Akun Analitik' sesuai konfigurasi "
+"konfigurator M2O pada jenis slip gaji."
 
 #. module: ssi_hr_payroll_batch
 #: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__approval_template_id
@@ -544,10 +569,13 @@ msgstr ""
 #. module: ssi_hr_payroll_batch
 #: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__accounting_method
 msgid ""
-"Controls where the journal entry is created. 'Journal at Payslip' (default):"
-" each payslip creates its own entry. 'Journal at Batch': a single aggregated"
-" entry is created for the whole batch."
-msgstr "Mengatur tempat entri jurnal dibuat. 'Jurnal di Slip Gaji' (default): setiap slip gaji membuat entrinya sendiri. 'Jurnal di Batch': satu entri agregat dibuat untuk seluruh batch."
+"Controls where the journal entry is created. 'Journal at Payslip' (default): "
+"each payslip creates its own entry. 'Journal at Batch': a single aggregated "
+"entry is created for the whole batch."
+msgstr ""
+"Mengatur tempat entri jurnal dibuat. 'Jurnal di Slip Gaji' (default): setiap "
+"slip gaji membuat entrinya sendiri. 'Jurnal di Batch': satu entri agregat "
+"dibuat untuk seluruh batch."
 
 #. module: ssi_hr_payroll_batch
 #: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch__create_uid
@@ -718,7 +746,9 @@ msgstr "Ikon Font Awesome, mis. fa-tasks"
 msgid ""
 "Free-form note attached to the document, used for any additional remarks or "
 "information related to the transaction."
-msgstr "Catatan bebas yang dilampirkan pada dokumen, digunakan untuk keterangan atau informasi tambahan terkait transaksi."
+msgstr ""
+"Catatan bebas yang dilampirkan pada dokumen, digunakan untuk keterangan atau "
+"informasi tambahan terkait transaksi."
 
 #. module: ssi_hr_payroll_batch
 #: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip__id
@@ -783,7 +813,6 @@ msgstr "Jurnal"
 
 #. module: ssi_hr_payroll_batch
 #: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip_batch_account_entry__move_id
-#: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_form
 msgid "Journal Entry"
 msgstr "Entri Jurnal"
 
@@ -920,7 +949,9 @@ msgstr "Jumlah pesan dengan kesalahan pengiriman"
 msgid ""
 "Number of payslips generated for this batch. Used to display the payslip "
 "count on the 'Open Payslip' smart button."
-msgstr "Jumlah slip gaji yang dibuat untuk batch ini. Digunakan untuk menampilkan jumlah slip gaji pada tombol pintar 'Buka Slip Gaji'."
+msgstr ""
+"Jumlah slip gaji yang dibuat untuk batch ini. Digunakan untuk menampilkan "
+"jumlah slip gaji pada tombol pintar 'Buka Slip Gaji'."
 
 #. module: ssi_hr_payroll_batch
 #: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__message_unread_counter
@@ -949,7 +980,8 @@ msgstr ""
 "Mitra (res.partner) yang terhubung dengan perusahaan dokumen\n"
 "\n"
 "* Otomatis mengikuti 'company_id.partner_id'.\n"
-"* Digunakan untuk pelaporan/pencetakan dokumen yang memerlukan mitra tingkat\n"
+"* Digunakan untuk pelaporan/pencetakan dokumen yang memerlukan mitra "
+"tingkat\n"
 "  perusahaan, bukan mitra pengguna penanggung jawab."
 
 #. module: ssi_hr_payroll_batch
@@ -957,7 +989,9 @@ msgstr ""
 msgid ""
 "Partner for this journal line (from contributor or employee home address). "
 "Empty when no contributor is set on the rule."
-msgstr "Mitra untuk baris jurnal ini (dari kontributor atau alamat rumah karyawan). Kosong bila tidak ada kontributor pada aturan."
+msgstr ""
+"Mitra untuk baris jurnal ini (dari kontributor atau alamat rumah karyawan). "
+"Kosong bila tidak ada kontributor pada aturan."
 
 #. module: ssi_hr_payroll_batch
 #: model:ir.model.fields,field_description:ssi_hr_payroll_batch.field_hr_payslip__batch_id
@@ -1005,27 +1039,35 @@ msgstr "Templat Kebijakan"
 #: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__credit_usage_id
 msgid ""
 "Product usage type used to resolve the credit account of this payslip batch."
-msgstr "Jenis penggunaan produk yang digunakan untuk menentukan akun kredit batch slip gaji ini."
+msgstr ""
+"Jenis penggunaan produk yang digunakan untuk menentukan akun kredit batch "
+"slip gaji ini."
 
 #. module: ssi_hr_payroll_batch
 #: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__debit_usage_id
 msgid ""
 "Product usage type used to resolve the debit account of this payslip batch."
-msgstr "Jenis penggunaan produk yang digunakan untuk menentukan akun debit batch slip gaji ini."
+msgstr ""
+"Jenis penggunaan produk yang digunakan untuk menentukan akun debit batch "
+"slip gaji ini."
 
 #. module: ssi_hr_payroll_batch
 #: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__allowed_credit_usage_ids
 msgid ""
 "Product usage types allowed on 'Credit Usage' as configured on the payslip "
 "type's M2O configurator."
-msgstr "Jenis penggunaan produk yang diizinkan pada 'Penggunaan Kredit' sesuai konfigurasi konfigurator M2O pada jenis slip gaji."
+msgstr ""
+"Jenis penggunaan produk yang diizinkan pada 'Penggunaan Kredit' sesuai "
+"konfigurasi konfigurator M2O pada jenis slip gaji."
 
 #. module: ssi_hr_payroll_batch
 #: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__allowed_debit_usage_ids
 msgid ""
 "Product usage types allowed on 'Debit Usage' as configured on the payslip "
 "type's M2O configurator."
-msgstr "Jenis penggunaan produk yang diizinkan pada 'Penggunaan Debit' sesuai konfigurasi konfigurator M2O pada jenis slip gaji."
+msgstr ""
+"Jenis penggunaan produk yang diizinkan pada 'Penggunaan Debit' sesuai "
+"konfigurasi konfigurator M2O pada jenis slip gaji."
 
 #. module: ssi_hr_payroll_batch
 #: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_view_form
@@ -1073,7 +1115,8 @@ msgid ""
 msgstr ""
 "Kebijakan mulai ulang persetujuan\n"
 "\n"
-"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang Persetujuan'"
+"* Jika aktif, pengguna dapat melihat dan menekan tombol 'Mulai Ulang "
+"Persetujuan'"
 
 #. module: ssi_hr_payroll_batch
 #: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__restart_ok
@@ -1106,7 +1149,9 @@ msgstr "Aturan gaji yang menghasilkan jumlah agregat ini."
 msgid ""
 "Spreadsheet (.xlsx) previously exported from this payslip batch, with the "
 "manual input amounts filled in."
-msgstr "Lembar kerja (.xlsx) yang sebelumnya diekspor dari batch slip gaji ini, dengan jumlah input manual yang sudah diisi."
+msgstr ""
+"Lembar kerja (.xlsx) yang sebelumnya diekspor dari batch slip gaji ini, "
+"dengan jumlah input manual yang sudah diisi."
 
 #. module: ssi_hr_payroll_batch
 #: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__open_ok
@@ -1151,16 +1196,19 @@ msgid ""
 "* Leave '/' to automatically generate number\n"
 "* Change '/' into any number/identifier to manually assign number.\n"
 "  Manual number assignment can be done in 'Draft' state\n"
-"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign "
+"number.\n"
 "* Transaction with number other than '/' can not be deleted."
 msgstr ""
 "Nomor transaksi/dokumen\n"
 "\n"
 "* Pengenal unik transaksi\n"
 "* Biarkan '/' agar nomor dibuat otomatis\n"
-"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara "
+"manual.\n"
 "  Penetapan nomor manual dapat dilakukan pada status 'Draf'\n"
-"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Secara Manual' yang dapat menetapkan nomor secara manual.\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Memasukkan Nomor Dokumen Secara "
+"Manual' yang dapat menetapkan nomor secara manual.\n"
 "* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_hr_payroll_batch
@@ -1188,12 +1236,16 @@ msgstr "Penghitung Pesan yang Belum Dibaca"
 #: model_terms:ir.ui.view,arch_db:ssi_hr_payroll_batch.hr_payslip_batch_input_import_view_form
 msgid ""
 "Upload the xlsx file exported from this payslip batch with the\n"
-"                        manual input amounts filled in. Only payslips in Draft state\n"
-"                        are updated; the header row must keep the original input codes."
+"                        manual input amounts filled in. Only payslips in "
+"Draft state\n"
+"                        are updated; the header row must keep the original "
+"input codes."
 msgstr ""
 "Unggah berkas xlsx yang diekspor dari batch slip gaji ini dengan jumlah\n"
-"                        input manual yang sudah diisi. Hanya slip gaji berstatus Draf\n"
-"                        yang diperbarui; baris header harus tetap memakai kode input asli."
+"                        input manual yang sudah diisi. Hanya slip gaji "
+"berstatus Draf\n"
+"                        yang diperbarui; baris header harus tetap memakai "
+"kode input asli."
 
 #. module: ssi_hr_payroll_batch
 #: model:res.groups,name:ssi_hr_payroll_batch.hr_payslip_batch_user_group
@@ -1224,7 +1276,8 @@ msgid ""
 msgstr ""
 "Pengguna yang bertanggung jawab memeriksa dokumen\n"
 "\n"
-"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan penyetuju"
+"* Kecuali dikonfigurasi untuk menyetujui, pemeriksa tidak sama dengan "
+"penyetuju"
 
 #. module: ssi_hr_payroll_batch
 #: model:ir.model.fields,help:ssi_hr_payroll_batch.field_hr_payslip_batch__active_approver_user_ids
@@ -1268,5 +1321,6 @@ msgstr ""
 "Status alur kerja dokumen\n"
 "\n"
 "* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
-"* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul mixin\n"
+"* Status lain (mis. dikonfirmasi, selesai, batal) ditambahkan oleh modul "
+"mixin\n"
 "  turunan (seperti mixin konfirmasi/selesai/batal) melalui 'selection_add'."
