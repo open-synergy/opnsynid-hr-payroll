@@ -7,12 +7,26 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
-"Language-Team: \n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/opnsynid-hr-"
+"payroll-14/ssi_hr_payroll_batch_operating_unit/id/>\n"
+"Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Language: id\n"
+
+#. module: ssi_hr_payroll_batch_operating_unit
+#: code:addons/ssi_hr_payroll_batch_operating_unit/models/hr_payslip.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Check payslip operating unit consistency with batch\n"
+"Database ID: %s\n"
+"Problem: Payslip operating unit (%s) does not match batch operating unit "
+"(%s)\n"
+"Solution: Ensure the payslip operating unit is the same as the batch "
+"operating unit\n"
+msgstr ""
 
 #. module: ssi_hr_payroll_batch_operating_unit
 #: model:ir.model.fields,field_description:ssi_hr_payroll_batch_operating_unit.field_hr_payslip__display_name
