@@ -1396,8 +1396,8 @@ scenarios:
         model: "account.journal"
         save_as: "journal"
         values:
-          name: "Ownership Journal"
-          code: "OWNJ"
+          name: "Ownership Journal Compute"
+          code: "OWNJC"
           type: "general"
 
       - step: "Create rule category"
@@ -1405,16 +1405,16 @@ scenarios:
         model: "hr.salary_rule_category"
         save_as: "category"
         values:
-          name: "Ownership Category"
-          code: "OWNCAT"
+          name: "Ownership Category Compute"
+          code: "OWNCATC"
 
       - step: "Create salary rule"
         action: "create"
         model: "hr.salary_rule"
         save_as: "rule"
         values:
-          name: "Ownership Rule"
-          code: "OWNRULE"
+          name: "Ownership Rule Compute"
+          code: "OWNRULEC"
           category_id: "REC: category.id"
           condition_python: "result = True"
           amount_python: "result = 100.0"
@@ -1424,8 +1424,8 @@ scenarios:
         model: "hr.salary_structure"
         save_as: "structure"
         values:
-          name: "Ownership Structure"
-          code: "OWNSTR"
+          name: "Ownership Structure Compute"
+          code: "OWNSTRC"
           rule_ids: ["REC: rule.id"]
 
       - step: "Create payslip type"
@@ -1433,8 +1433,8 @@ scenarios:
         model: "hr.payslip_type"
         save_as: "payslip_type"
         values:
-          name: "Ownership Type"
-          code: "OWNTYPE"
+          name: "Ownership Type Compute"
+          code: "OWNTYPEC"
           journal_id: "REC: journal.id"
 
       - step: "Create input type"
@@ -1442,8 +1442,8 @@ scenarios:
         model: "hr.payslip_input_type"
         save_as: "input_type"
         values:
-          name: "Ownership Input"
-          code: "OWNIN"
+          name: "Ownership Input Compute"
+          code: "OWNINC"
 
       - step: "Create user Payroll User"
         action: "create"
