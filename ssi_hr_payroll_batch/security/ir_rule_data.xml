@@ -35,4 +35,75 @@
     <field name="perm_read" eval="1" />
     <field name="perm_create" eval="1" />
 </record>
+
+<record id="hr_payslip_batch_internal_user_rule" model="ir.rule">
+    <field name="name">Payslip Batch - Internal Users</field>
+    <field name="model_id" ref="model_hr_payslip_batch" />
+    <field name="groups" eval="[(4, ref('base.group_user'))]" />
+    <field name="domain_force">[('user_id','=',user.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="hr_payslip_batch_portal_rule" model="ir.rule">
+    <field name="name">Payslip Batch - Portal and Public</field>
+    <field name="model_id" ref="model_hr_payslip_batch" />
+    <field
+            name="groups"
+            eval="[(4, ref('base.group_portal')), (4, ref('base.group_public'))]"
+        />
+    <field name="domain_force">[(0,'=',1)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="hr_payslip_batch_account_entry_internal_user_rule" model="ir.rule">
+    <field name="name">Payslip Batch Account Entry - Internal Users</field>
+    <field name="model_id" ref="model_hr_payslip_batch_account_entry" />
+    <field name="groups" eval="[(4, ref('base.group_user'))]" />
+    <field name="domain_force">[('batch_id.user_id','=',user.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="hr_payslip_batch_account_entry_company_rule" model="ir.rule">
+    <field name="name">Payslip Batch Account Entry - Responsible to company data</field>
+    <field name="model_id" ref="model_hr_payslip_batch_account_entry" />
+    <field name="groups" eval="[(4, ref('hr_payslip_batch_company_group'))]" />
+    <field name="domain_force">[('batch_id.company_id','=',user.company_id.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="hr_payslip_batch_account_entry_all_company_rule" model="ir.rule">
+    <field name="name">Payslip Batch Account Entry - All Company</field>
+    <field name="model_id" ref="model_hr_payslip_batch_account_entry" />
+    <field name="groups" eval="[(4, ref('hr_payslip_batch_all_company_group'))]" />
+    <field
+            name="domain_force"
+        >[('batch_id.company_id','in',user.company_ids.ids)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="hr_payslip_batch_account_entry_all_rule" model="ir.rule">
+    <field name="name">Payslip Batch Account Entry - All</field>
+    <field name="model_id" ref="model_hr_payslip_batch_account_entry" />
+    <field name="groups" eval="[(4, ref('hr_payslip_batch_all_group'))]" />
+    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
 </odoo>

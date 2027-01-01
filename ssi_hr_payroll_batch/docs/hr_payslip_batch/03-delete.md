@@ -1,6 +1,6 @@
 # Delete Employee Payslip Batch
 
-> **Module:** ssi_hr_payroll_batch\
+> **Module:** `ssi_hr_payroll_batch`\
 > **Model:** `hr.payslip_batch`\
 > **Menu:** Human Resource > Payroll > Payslip Batches\
 > **Actor:** user in group `Payslip Batch / User`\
