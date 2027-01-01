@@ -113,8 +113,37 @@ odoo.define("ssi_hr_payroll.hr_salary_rule_tour", function (require) {
             // ── Flow 6 — (Optional) Fill in the Accounting tab. Not needed to
             // save the record, so nothing is done here.
 
-            // ── Flow 7 — (Optional) Fill in the Input Types tab. Not needed to
-            // save the record, so nothing is done here.
+            // ── Flow 7 — (Optional) Fill in the Input Types tab: click Add a
+            // line, then pick the payslip input type by its Name in the
+            // selection dialog.
+            {
+                content: "Open the Input Types tab",
+                trigger: ".o_notebook .nav-link:contains(Input Types)",
+                extra_trigger: ".o_form_view.o_form_editable",
+            },
+            {
+                content: "Click Add a line on Input Types",
+                trigger:
+                    ".o_field_many2many[name='input_type_ids'] " +
+                    ".o_field_x2many_list_row_add a",
+                extra_trigger: ".o_form_view.o_form_editable",
+            },
+            {
+                content: "Pick the input type in the selection dialog",
+                trigger: ".modal .o_data_row td:contains(TOUR-INPUT-TYPE-FOR-RULE)",
+                in_modal: false,
+            },
+            {
+                content: "Input type is listed on the salary rule",
+                trigger:
+                    ".o_field_many2many[name='input_type_ids'] " +
+                    ".o_data_row:contains(TOUR-INPUT-TYPE-FOR-RULE)",
+                extra_trigger: "body:not(:has(.modal))",
+                in_modal: false,
+                run: function () {
+                    // Assertion only; do not trigger the default click action.
+                },
+            },
 
             // ── Flow 8 — (Optional) Review the Children tab. It is filled
             // automatically when another salary rule selects this record as its

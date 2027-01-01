@@ -1,6 +1,6 @@
 # Edit Employee Payslip
 
-> **Module:** ssi_hr_payroll\
+> **Module:** `ssi_hr_payroll`\
 > **Model:** `hr.payslip`\
 > **Menu:** Human Resource > Payroll > Payslips\
 > **Actor:** user in group `Payslip / User`\

@@ -5,6 +5,8 @@
 from . import test_hr_employee_input  # noqa: F401
 from . import test_hr_payslip  # noqa: F401
 from . import test_hr_payslip_accounting_hook  # noqa: F401
+from . import test_hr_payslip_data_ownership  # noqa: F401
+from . import test_hr_payslip_detail_name  # noqa: F401
 from . import test_hr_payslip_input  # noqa: F401
 from . import test_hr_payslip_line_account_resolution  # noqa: F401
 from . import test_hr_payslip_input_type  # noqa: F401

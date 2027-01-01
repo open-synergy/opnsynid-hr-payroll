@@ -155,14 +155,10 @@
                         </group>
                     </page>
                     <page name="page_salary_rule_input_type" string="Input Types">
-                        <group name="grp_salary_rule_condition" colspan="4" cols="2">
-                            <field name="input_type_ids" nolabel="1" />
-                        </group>
+                        <field name="input_type_ids" nolabel="1" />
                     </page>
                     <page name="page_salary_rule_child" string="Children">
-                        <group name="grp_salary_rule_chiled" colspan="4" cols="2">
-                            <field name="child_ids" nolabel="1" />
-                        </group>
+                        <field name="child_ids" nolabel="1" />
                     </page>
                 </xpath>
             </data>

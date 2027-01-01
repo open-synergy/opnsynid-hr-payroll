@@ -1,6 +1,6 @@
 # Delete Payslip Type
 
-> **Module:** ssi_hr_payroll\
+> **Module:** `ssi_hr_payroll`\
 > **Model:** `hr.payslip_type`\
 > **Menu:** Human Resource > Configuration > Payroll > Types\
 > **Actor:** user in group `Human Resource - Configurator / Payslip Type`\

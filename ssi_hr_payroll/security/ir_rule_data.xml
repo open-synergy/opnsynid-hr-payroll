@@ -74,4 +74,202 @@
     <field name="perm_read" eval="1" />
     <field name="perm_create" eval="1" />
 </record>
+
+<record id="hr_payslip_line_internal_user_rule" model="ir.rule">
+    <field name="name">Payslip Line - Internal Users</field>
+    <field name="model_id" ref="model_hr_payslip_line" />
+    <field name="groups" eval="[(4, ref('base.group_user'))]" />
+    <field name="domain_force">[
+      '|',
+      ('payslip_id.user_id','=',user.id),
+      ('payslip_id.employee_id', '=', user.employee_id.id),
+    ]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="hr_payslip_line_direct_subordinate_rule" model="ir.rule">
+    <field name="name">Payslip Line - Responsible to direct subordinate data</field>
+    <field name="model_id" ref="model_hr_payslip_line" />
+    <field name="groups" eval="[(4, ref('hr_payslip_direct_subordinate_group'))]" />
+    <field
+            name="domain_force"
+        >[('payslip_id.employee_id.parent_id','=',user.employee_id.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="hr_payslip_line_all_subordinate_rule" model="ir.rule">
+    <field name="name">Payslip Line - Responsible to all subordinate data</field>
+    <field name="model_id" ref="model_hr_payslip_line" />
+    <field name="groups" eval="[(4, ref('hr_payslip_direct_all_subordinate_group'))]" />
+    <field
+            name="domain_force"
+        >[('payslip_id.employee_id','child_of',user.employee_id.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="hr_payslip_line_all_rule" model="ir.rule">
+    <field name="name">Payslip Line - All</field>
+    <field name="model_id" ref="model_hr_payslip_line" />
+    <field name="groups" eval="[(4, ref('hr_payslip_all_group'))]" />
+    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="hr_payslip_line_all_company_rule" model="ir.rule">
+    <field name="name">Payslip Line - All Company</field>
+    <field name="model_id" ref="model_hr_payslip_line" />
+    <field name="groups" eval="[(4, ref('hr_payslip_all_company_group'))]" />
+    <field
+            name="domain_force"
+        >[('payslip_id.company_id','in',user.company_ids.ids)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="hr_payslip_line_company_rule" model="ir.rule">
+    <field name="name">Payslip Line - Responsible to company data</field>
+    <field name="model_id" ref="model_hr_payslip_line" />
+    <field name="groups" eval="[(4, ref('hr_payslip_company_group'))]" />
+    <field
+            name="domain_force"
+        >[('payslip_id.company_id','=',user.company_id.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="hr_payslip_input_internal_user_rule" model="ir.rule">
+    <field name="name">Payslip Input - Internal Users</field>
+    <field name="model_id" ref="model_hr_payslip_input" />
+    <field name="groups" eval="[(4, ref('base.group_user'))]" />
+    <field name="domain_force">[
+      '|',
+      ('payslip_id.user_id','=',user.id),
+      ('payslip_id.employee_id', '=', user.employee_id.id),
+    ]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="hr_payslip_input_direct_subordinate_rule" model="ir.rule">
+    <field name="name">Payslip Input - Responsible to direct subordinate data</field>
+    <field name="model_id" ref="model_hr_payslip_input" />
+    <field name="groups" eval="[(4, ref('hr_payslip_direct_subordinate_group'))]" />
+    <field
+            name="domain_force"
+        >[('payslip_id.employee_id.parent_id','=',user.employee_id.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="hr_payslip_input_all_subordinate_rule" model="ir.rule">
+    <field name="name">Payslip Input - Responsible to all subordinate data</field>
+    <field name="model_id" ref="model_hr_payslip_input" />
+    <field name="groups" eval="[(4, ref('hr_payslip_direct_all_subordinate_group'))]" />
+    <field
+            name="domain_force"
+        >[('payslip_id.employee_id','child_of',user.employee_id.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="hr_payslip_input_all_rule" model="ir.rule">
+    <field name="name">Payslip Input - All</field>
+    <field name="model_id" ref="model_hr_payslip_input" />
+    <field name="groups" eval="[(4, ref('hr_payslip_all_group'))]" />
+    <field name="domain_force">[(1,'=',1)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="hr_payslip_input_all_company_rule" model="ir.rule">
+    <field name="name">Payslip Input - All Company</field>
+    <field name="model_id" ref="model_hr_payslip_input" />
+    <field name="groups" eval="[(4, ref('hr_payslip_all_company_group'))]" />
+    <field
+            name="domain_force"
+        >[('payslip_id.company_id','in',user.company_ids.ids)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="hr_payslip_input_company_rule" model="ir.rule">
+    <field name="name">Payslip Input - Responsible to company data</field>
+    <field name="model_id" ref="model_hr_payslip_input" />
+    <field name="groups" eval="[(4, ref('hr_payslip_company_group'))]" />
+    <field
+            name="domain_force"
+        >[('payslip_id.company_id','=',user.company_id.id)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="hr_payslip_portal_public_rule" model="ir.rule">
+    <field name="name">Payslip - Portal and Public</field>
+    <field name="model_id" ref="model_hr_payslip" />
+    <field
+            name="groups"
+            eval="[(4, ref('base.group_portal')), (4, ref('base.group_public'))]"
+        />
+    <field name="domain_force">[(0,'=',1)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="hr_payslip_line_portal_public_rule" model="ir.rule">
+    <field name="name">Payslip Line - Portal and Public</field>
+    <field name="model_id" ref="model_hr_payslip_line" />
+    <field
+            name="groups"
+            eval="[(4, ref('base.group_portal')), (4, ref('base.group_public'))]"
+        />
+    <field name="domain_force">[(0,'=',1)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
+
+<record id="hr_payslip_input_portal_public_rule" model="ir.rule">
+    <field name="name">Payslip Input - Portal and Public</field>
+    <field name="model_id" ref="model_hr_payslip_input" />
+    <field
+            name="groups"
+            eval="[(4, ref('base.group_portal')), (4, ref('base.group_public'))]"
+        />
+    <field name="domain_force">[(0,'=',1)]</field>
+    <field name="perm_unlink" eval="1" />
+    <field name="perm_write" eval="1" />
+    <field name="perm_read" eval="1" />
+    <field name="perm_create" eval="1" />
+</record>
 </odoo>

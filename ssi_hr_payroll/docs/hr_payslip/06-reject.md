@@ -1,6 +1,6 @@
 # Reject Employee Payslip
 
-> **Module:** ssi_hr_payroll\
+> **Module:** `ssi_hr_payroll`\
 > **Model:** `hr.payslip`\
 > **Menu:** Human Resource > Payroll > Payslips\
 > **Actor:** approver on the approval level that is currently pending (group `Payslip / Validator`)\

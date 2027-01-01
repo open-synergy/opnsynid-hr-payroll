@@ -11,9 +11,8 @@
                     <group name="payroll" colspan="4" col="2">
                         <field name="salary_structure_id" />
                     </group>
-                    <group name="input" colspan="4" col="2" string="Payslip Variable">
-                        <field name="input_line_ids" colspan="2" nolabel="1" />
-                    </group>
+                    <separator string="Payslip Variable" />
+                    <field name="input_line_ids" nolabel="1" />
                 </page>
             </xpath>
         </field>

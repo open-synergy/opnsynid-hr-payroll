@@ -35,6 +35,16 @@ class TestUiHrSalaryRule(HttpSavepointCase):
             }
         )
 
+        # Pre-Condition for the Input Types tab (Flow step 7 of
+        # docs/hr_salary_rule/01-create.md): a payslip input type must exist
+        # so it can be picked in the selection dialog.
+        cls.env["hr.payslip_input_type"].create(
+            {
+                "name": "TOUR-INPUT-TYPE-FOR-RULE",
+                "code": "TOUR-ITFR",
+            }
+        )
+
         # Pre-Condition for Generate Code (docs/hr_salary_rule/01-create.md and
         # 02-edit.md): an active ``sequence.template`` for this model is
         # required, or clicking the button raises a UserError instead of
