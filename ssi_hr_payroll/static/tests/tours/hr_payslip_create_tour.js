@@ -155,11 +155,24 @@ odoo.define("ssi_hr_payroll.hr_payslip_create_tour", function (require) {
                 in_modal: true,
             },
 
+            // The Confirm click only closes the dialog once the computation
+            // and the form reload are done. Wait for the form to be active
+            // again before looking for the Save button.
+            {
+                content: "Compute Payslip dialog is closed and the form is back",
+                trigger: "body:not(:has(.modal)) .o_form_view.o_form_editable",
+                in_modal: false,
+                run: function () {
+                    // Assertion only; do not trigger the default click action.
+                },
+            },
+
             // ── Flow 7 — Click Save.
             {
                 content: "Save the record",
                 trigger: ".o_form_button_save",
                 extra_trigger: "body:not(:has(.modal))",
+                in_modal: false,
             },
 
             // ── Post-Condition — A new payslip record is created in Draft status

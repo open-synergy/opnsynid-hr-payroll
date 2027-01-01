@@ -70,9 +70,7 @@
                 </xpath>
                 <xpath expr="//notebook" position="inside">
                     <page name="page_salary_rule_category" string="Childs">
-                        <group name="grp_salary_rule_category" colspan="4" cols="2">
-                            <field name="child_ids" nolabel="1" />
-                        </group>
+                        <field name="child_ids" nolabel="1" />
                     </page>
                 </xpath>
             </data>

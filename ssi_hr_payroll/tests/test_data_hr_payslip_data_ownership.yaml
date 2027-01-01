@@ -1,0 +1,1518 @@
+scenarios:
+  - name: "HR Payslip ownership - group implication chain"
+    steps:
+      - step: "Get group hr_payslip_all_group"
+        action: "ref"
+        xml_id: "ssi_hr_payroll.hr_payslip_all_group"
+        save_as: "hr_payslip_all_group"
+
+      - step: "Assert implications of hr_payslip_all_group"
+        action: "assert"
+        target: "hr_payslip_all_group"
+        asserts:
+          trans_implied_ids:
+            type: "m2m"
+            check: "contains_xml_ids"
+            expected_xml_ids:
+              - "ssi_hr_payroll.hr_payslip_all_company_group"
+              - "ssi_hr_payroll.hr_payslip_company_group"
+              - "ssi_hr_payroll.hr_payslip_direct_all_subordinate_group"
+              - "ssi_hr_payroll.hr_payslip_direct_subordinate_group"
+
+      - step: "Get group hr_payslip_all_company_group"
+        action: "ref"
+        xml_id: "ssi_hr_payroll.hr_payslip_all_company_group"
+        save_as: "hr_payslip_all_company_group"
+
+      - step: "Assert implications of hr_payslip_all_company_group"
+        action: "assert"
+        target: "hr_payslip_all_company_group"
+        asserts:
+          implied_ids:
+            type: "m2m"
+            check: "exact_xml_ids"
+            expected_xml_ids:
+              - "ssi_hr_payroll.hr_payslip_company_group"
+
+      - step: "Get group hr_payslip_company_group"
+        action: "ref"
+        xml_id: "ssi_hr_payroll.hr_payslip_company_group"
+        save_as: "hr_payslip_company_group"
+
+      - step: "Assert implications of hr_payslip_company_group"
+        action: "assert"
+        target: "hr_payslip_company_group"
+        asserts:
+          implied_ids:
+            type: "m2m"
+            check: "contains_xml_ids"
+            expected_xml_ids:
+              - "ssi_hr_payroll.hr_payslip_direct_all_subordinate_group"
+
+      - step: "Get group hr_payslip_direct_all_subordinate_group"
+        action: "ref"
+        xml_id: "ssi_hr_payroll.hr_payslip_direct_all_subordinate_group"
+        save_as: "hr_payslip_direct_all_subordinate_group"
+
+      - step: "Assert implications of hr_payslip_direct_all_subordinate_group"
+        action: "assert"
+        target: "hr_payslip_direct_all_subordinate_group"
+        asserts:
+          implied_ids:
+            type: "m2m"
+            check: "exact_xml_ids"
+            expected_xml_ids:
+              - "ssi_hr_payroll.hr_payslip_direct_subordinate_group"
+
+  - name: "HR Payslip ownership - every level reads only its scope"
+    steps:
+      - step: "Get expense account type"
+        action: "ref"
+        xml_id: "account.data_account_type_expenses"
+        save_as: "expense_type"
+
+      - step: "Create journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "journal"
+        values:
+          name: "Ownership Journal"
+          code: "OWNJ"
+          type: "general"
+
+      - step: "Create rule category"
+        action: "create"
+        model: "hr.salary_rule_category"
+        save_as: "category"
+        values:
+          name: "Ownership Category"
+          code: "OWNCAT"
+
+      - step: "Create salary rule"
+        action: "create"
+        model: "hr.salary_rule"
+        save_as: "rule"
+        values:
+          name: "Ownership Rule"
+          code: "OWNRULE"
+          category_id: "REC: category.id"
+          condition_python: "result = True"
+          amount_python: "result = 100.0"
+
+      - step: "Create salary structure"
+        action: "create"
+        model: "hr.salary_structure"
+        save_as: "structure"
+        values:
+          name: "Ownership Structure"
+          code: "OWNSTR"
+          rule_ids: ["REC: rule.id"]
+
+      - step: "Create payslip type"
+        action: "create"
+        model: "hr.payslip_type"
+        save_as: "payslip_type"
+        values:
+          name: "Ownership Type"
+          code: "OWNTYPE"
+          journal_id: "REC: journal.id"
+
+      - step: "Create input type"
+        action: "create"
+        model: "hr.payslip_input_type"
+        save_as: "input_type"
+        values:
+          name: "Ownership Input"
+          code: "OWNIN"
+
+      - step: "Create second company"
+        action: "create"
+        model: "res.company"
+        save_as: "company_b"
+        values:
+          name: "Ownership Company B"
+
+      - step: "Create user Owner All"
+        action: "create"
+        model: "res.users"
+        save_as: "u_all"
+        context:
+          no_reset_password: true
+          default_assigned_operating_unit_ids: []
+        values:
+          name: "Owner All"
+          login: "ssi_payslip_u_all"
+          company_id: "REC: company.id"
+          company_ids: [[6, 0, ["REC: company.id"]]]
+          groups_id:
+            [
+              [
+                6,
+                0,
+                ["REF: base.group_user", "REF: ssi_hr_payroll.hr_payslip_all_group"],
+              ],
+            ]
+
+      - step: "Create user Owner All Company"
+        action: "create"
+        model: "res.users"
+        save_as: "u_all_company"
+        context:
+          no_reset_password: true
+          default_assigned_operating_unit_ids: []
+        values:
+          name: "Owner All Company"
+          login: "ssi_payslip_u_all_company"
+          company_id: "REC: company.id"
+          company_ids: [[6, 0, ["REC: company.id"]]]
+          groups_id:
+            [
+              [
+                6,
+                0,
+                [
+                  "REF: base.group_user",
+                  "REF: ssi_hr_payroll.hr_payslip_all_company_group",
+                ],
+              ],
+            ]
+
+      - step: "Create user Owner Company"
+        action: "create"
+        model: "res.users"
+        save_as: "u_company"
+        context:
+          no_reset_password: true
+          default_assigned_operating_unit_ids: []
+        values:
+          name: "Owner Company"
+          login: "ssi_payslip_u_company"
+          company_id: "REC: company.id"
+          company_ids: [[6, 0, ["REC: company.id", "REC: company_b.id"]]]
+          groups_id:
+            [
+              [
+                6,
+                0,
+                [
+                  "REF: base.group_user",
+                  "REF: ssi_hr_payroll.hr_payslip_company_group",
+                ],
+              ],
+            ]
+
+      - step: "Create user Owner Direct"
+        action: "create"
+        model: "res.users"
+        save_as: "u_direct"
+        context:
+          no_reset_password: true
+          default_assigned_operating_unit_ids: []
+        values:
+          name: "Owner Direct"
+          login: "ssi_payslip_u_direct"
+          company_id: "REC: company.id"
+          company_ids: [[6, 0, ["REC: company.id"]]]
+          groups_id:
+            [
+              [
+                6,
+                0,
+                [
+                  "REF: base.group_user",
+                  "REF: ssi_hr_payroll.hr_payslip_direct_subordinate_group",
+                ],
+              ],
+            ]
+
+      - step: "Create user Owner All Subordinate"
+        action: "create"
+        model: "res.users"
+        save_as: "u_allsub"
+        context:
+          no_reset_password: true
+          default_assigned_operating_unit_ids: []
+        values:
+          name: "Owner All Subordinate"
+          login: "ssi_payslip_u_allsub"
+          company_id: "REC: company.id"
+          company_ids: [[6, 0, ["REC: company.id"]]]
+          groups_id:
+            [
+              [
+                6,
+                0,
+                [
+                  "REF: base.group_user",
+                  "REF: ssi_hr_payroll.hr_payslip_direct_all_subordinate_group",
+                ],
+              ],
+            ]
+
+      - step: "Create user Owner Plain"
+        action: "create"
+        model: "res.users"
+        save_as: "u_plain"
+        context:
+          no_reset_password: true
+          default_assigned_operating_unit_ids: []
+        values:
+          name: "Owner Plain"
+          login: "ssi_payslip_u_plain"
+          company_id: "REC: company.id"
+          company_ids: [[6, 0, ["REC: company.id"]]]
+          groups_id: [[6, 0, ["REF: base.group_user"]]]
+
+      - step: "Create user Owner Portal"
+        action: "create"
+        model: "res.users"
+        save_as: "u_portal"
+        context:
+          no_reset_password: true
+          default_assigned_operating_unit_ids: []
+        values:
+          name: "Owner Portal"
+          login: "ssi_payslip_u_portal"
+          company_id: "REC: company.id"
+          company_ids: [[6, 0, ["REC: company.id"]]]
+          groups_id: [[6, 0, ["REF: base.group_portal"]]]
+
+      - step: "Create employee Boss One"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp_boss"
+        values:
+          name: "Boss One"
+          company_id: "REC: company.id"
+          user_id: "REC: u_direct.id"
+
+      - step: "Create employee Subordinate One"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp_sub"
+        values:
+          name: "Subordinate One"
+          company_id: "REC: company.id"
+          parent_id: "REC: emp_boss.id"
+
+      - step: "Create employee Subordinate Two"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp_subsub"
+        values:
+          name: "Subordinate Two"
+          company_id: "REC: company.id"
+          parent_id: "REC: emp_sub.id"
+
+      - step: "Create employee Boss Two"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp_boss2"
+        values:
+          name: "Boss Two"
+          company_id: "REC: company.id"
+          user_id: "REC: u_allsub.id"
+
+      - step: "Create employee Subordinate Three"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp_sub2"
+        values:
+          name: "Subordinate Three"
+          company_id: "REC: company.id"
+          parent_id: "REC: emp_boss2.id"
+
+      - step: "Create employee Subordinate Four"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp_subsub2"
+        values:
+          name: "Subordinate Four"
+          company_id: "REC: company.id"
+          parent_id: "REC: emp_sub2.id"
+
+      - step: "Create employee Plain Employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp_plain"
+        values:
+          name: "Plain Employee"
+          company_id: "REC: company.id"
+          user_id: "REC: u_plain.id"
+
+      - step: "Create employee All Company Reader"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp_all_company"
+        values:
+          name: "All Company Reader"
+          company_id: "REC: company.id"
+          user_id: "REC: u_all_company.id"
+
+      - step: "Create employee Company Reader"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp_company"
+        values:
+          name: "Company Reader"
+          company_id: "REC: company.id"
+          user_id: "REC: u_company.id"
+
+      - step: "Create employee Other Employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp_other"
+        values:
+          name: "Other Employee"
+          company_id: "REC: company.id"
+
+      - step: "Create employee Responsible Employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp_resp"
+        values:
+          name: "Responsible Employee"
+          company_id: "REC: company.id"
+
+      - step: "Create employee Company B Employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp_b"
+        values:
+          name: "Company B Employee"
+          company_id: "REC: company_b.id"
+
+      - step: "Create payslip sub"
+        action: "create"
+        model: "hr.payslip"
+        save_as: "ps_sub"
+        values:
+          employee_id: "REC: emp_sub.id"
+          company_id: "REC: company.id"
+          user_id: "REF: base.user_admin"
+          type_id: "REC: payslip_type.id"
+          structure_id: "REC: structure.id"
+          journal_id: "REC: journal.id"
+          date_start: "2024-01-01"
+          date_end: "2024-01-31"
+          date: "2024-01-31"
+
+      - step: "Create payslip line sub"
+        action: "create"
+        model: "hr.payslip_line"
+        save_as: "line_sub"
+        values:
+          payslip_id: "REC: ps_sub.id"
+          rule_id: "REC: rule.id"
+          amount: 100.0
+
+      - step: "Create payslip input sub"
+        action: "create"
+        model: "hr.payslip_input"
+        save_as: "input_sub"
+        values:
+          payslip_id: "REC: ps_sub.id"
+          input_type_id: "REC: input_type.id"
+          amount: 10.0
+
+      - step: "Create payslip subsub"
+        action: "create"
+        model: "hr.payslip"
+        save_as: "ps_subsub"
+        values:
+          employee_id: "REC: emp_subsub.id"
+          company_id: "REC: company.id"
+          user_id: "REF: base.user_admin"
+          type_id: "REC: payslip_type.id"
+          structure_id: "REC: structure.id"
+          journal_id: "REC: journal.id"
+          date_start: "2024-01-01"
+          date_end: "2024-01-31"
+          date: "2024-01-31"
+
+      - step: "Create payslip line subsub"
+        action: "create"
+        model: "hr.payslip_line"
+        save_as: "line_subsub"
+        values:
+          payslip_id: "REC: ps_subsub.id"
+          rule_id: "REC: rule.id"
+          amount: 100.0
+
+      - step: "Create payslip input subsub"
+        action: "create"
+        model: "hr.payslip_input"
+        save_as: "input_subsub"
+        values:
+          payslip_id: "REC: ps_subsub.id"
+          input_type_id: "REC: input_type.id"
+          amount: 10.0
+
+      - step: "Create payslip other"
+        action: "create"
+        model: "hr.payslip"
+        save_as: "ps_other"
+        values:
+          employee_id: "REC: emp_other.id"
+          company_id: "REC: company.id"
+          user_id: "REF: base.user_admin"
+          type_id: "REC: payslip_type.id"
+          structure_id: "REC: structure.id"
+          journal_id: "REC: journal.id"
+          date_start: "2024-01-01"
+          date_end: "2024-01-31"
+          date: "2024-01-31"
+
+      - step: "Create payslip line other"
+        action: "create"
+        model: "hr.payslip_line"
+        save_as: "line_other"
+        values:
+          payslip_id: "REC: ps_other.id"
+          rule_id: "REC: rule.id"
+          amount: 100.0
+
+      - step: "Create payslip input other"
+        action: "create"
+        model: "hr.payslip_input"
+        save_as: "input_other"
+        values:
+          payslip_id: "REC: ps_other.id"
+          input_type_id: "REC: input_type.id"
+          amount: 10.0
+
+      - step: "Create payslip plain"
+        action: "create"
+        model: "hr.payslip"
+        save_as: "ps_plain"
+        values:
+          employee_id: "REC: emp_plain.id"
+          company_id: "REC: company.id"
+          user_id: "REF: base.user_admin"
+          type_id: "REC: payslip_type.id"
+          structure_id: "REC: structure.id"
+          journal_id: "REC: journal.id"
+          date_start: "2024-01-01"
+          date_end: "2024-01-31"
+          date: "2024-01-31"
+
+      - step: "Create payslip line plain"
+        action: "create"
+        model: "hr.payslip_line"
+        save_as: "line_plain"
+        values:
+          payslip_id: "REC: ps_plain.id"
+          rule_id: "REC: rule.id"
+          amount: 100.0
+
+      - step: "Create payslip input plain"
+        action: "create"
+        model: "hr.payslip_input"
+        save_as: "input_plain"
+        values:
+          payslip_id: "REC: ps_plain.id"
+          input_type_id: "REC: input_type.id"
+          amount: 10.0
+
+      - step: "Create payslip resp"
+        action: "create"
+        model: "hr.payslip"
+        save_as: "ps_resp"
+        values:
+          employee_id: "REC: emp_resp.id"
+          company_id: "REC: company.id"
+          user_id: "REC: u_plain.id"
+          type_id: "REC: payslip_type.id"
+          structure_id: "REC: structure.id"
+          journal_id: "REC: journal.id"
+          date_start: "2024-01-01"
+          date_end: "2024-01-31"
+          date: "2024-01-31"
+
+      - step: "Create payslip line resp"
+        action: "create"
+        model: "hr.payslip_line"
+        save_as: "line_resp"
+        values:
+          payslip_id: "REC: ps_resp.id"
+          rule_id: "REC: rule.id"
+          amount: 100.0
+
+      - step: "Create payslip input resp"
+        action: "create"
+        model: "hr.payslip_input"
+        save_as: "input_resp"
+        values:
+          payslip_id: "REC: ps_resp.id"
+          input_type_id: "REC: input_type.id"
+          amount: 10.0
+
+      - step: "Create payslip sub2"
+        action: "create"
+        model: "hr.payslip"
+        save_as: "ps_sub2"
+        values:
+          employee_id: "REC: emp_sub2.id"
+          company_id: "REC: company.id"
+          user_id: "REF: base.user_admin"
+          type_id: "REC: payslip_type.id"
+          structure_id: "REC: structure.id"
+          journal_id: "REC: journal.id"
+          date_start: "2024-01-01"
+          date_end: "2024-01-31"
+          date: "2024-01-31"
+
+      - step: "Create payslip line sub2"
+        action: "create"
+        model: "hr.payslip_line"
+        save_as: "line_sub2"
+        values:
+          payslip_id: "REC: ps_sub2.id"
+          rule_id: "REC: rule.id"
+          amount: 100.0
+
+      - step: "Create payslip input sub2"
+        action: "create"
+        model: "hr.payslip_input"
+        save_as: "input_sub2"
+        values:
+          payslip_id: "REC: ps_sub2.id"
+          input_type_id: "REC: input_type.id"
+          amount: 10.0
+
+      - step: "Create payslip subsub2"
+        action: "create"
+        model: "hr.payslip"
+        save_as: "ps_subsub2"
+        values:
+          employee_id: "REC: emp_subsub2.id"
+          company_id: "REC: company.id"
+          user_id: "REF: base.user_admin"
+          type_id: "REC: payslip_type.id"
+          structure_id: "REC: structure.id"
+          journal_id: "REC: journal.id"
+          date_start: "2024-01-01"
+          date_end: "2024-01-31"
+          date: "2024-01-31"
+
+      - step: "Create payslip line subsub2"
+        action: "create"
+        model: "hr.payslip_line"
+        save_as: "line_subsub2"
+        values:
+          payslip_id: "REC: ps_subsub2.id"
+          rule_id: "REC: rule.id"
+          amount: 100.0
+
+      - step: "Create payslip input subsub2"
+        action: "create"
+        model: "hr.payslip_input"
+        save_as: "input_subsub2"
+        values:
+          payslip_id: "REC: ps_subsub2.id"
+          input_type_id: "REC: input_type.id"
+          amount: 10.0
+
+      - step: "Create payslip b"
+        action: "create"
+        model: "hr.payslip"
+        save_as: "ps_b"
+        values:
+          employee_id: "REC: emp_b.id"
+          company_id: "REC: company_b.id"
+          user_id: "REF: base.user_admin"
+          type_id: "REC: payslip_type.id"
+          structure_id: "REC: structure.id"
+          journal_id: "REC: journal.id"
+          date_start: "2024-01-01"
+          date_end: "2024-01-31"
+          date: "2024-01-31"
+
+      - step: "Create payslip line b"
+        action: "create"
+        model: "hr.payslip_line"
+        save_as: "line_b"
+        values:
+          payslip_id: "REC: ps_b.id"
+          rule_id: "REC: rule.id"
+          amount: 100.0
+
+      - step: "Create payslip input b"
+        action: "create"
+        model: "hr.payslip_input"
+        save_as: "input_b"
+        values:
+          payslip_id: "REC: ps_b.id"
+          input_type_id: "REC: input_type.id"
+          amount: 10.0
+
+      - step: "u_all: payslip search on all fixtures"
+        action: "search"
+        model: "hr.payslip"
+        as_user: "u_all"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 8
+
+      - step: "u_all: payslip search on its own scope"
+        action: "search"
+        model: "hr.payslip"
+        as_user: "u_all"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 8
+
+      - step: "u_all: line search on all fixtures"
+        action: "search"
+        model: "hr.payslip_line"
+        as_user: "u_all"
+        domain:
+          [
+            [
+              "payslip_id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 8
+
+      - step: "u_all: line search on its own scope"
+        action: "search"
+        model: "hr.payslip_line"
+        as_user: "u_all"
+        domain:
+          [
+            [
+              "payslip_id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 8
+
+      - step: "u_all: input search on all fixtures"
+        action: "search"
+        model: "hr.payslip_input"
+        as_user: "u_all"
+        domain:
+          [
+            [
+              "payslip_id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 8
+
+      - step: "u_all: input search on its own scope"
+        action: "search"
+        model: "hr.payslip_input"
+        as_user: "u_all"
+        domain:
+          [
+            [
+              "payslip_id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 8
+
+      - step: "u_all_company: payslip search on all fixtures"
+        action: "search"
+        model: "hr.payslip"
+        as_user: "u_all_company"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 7
+
+      - step: "u_all_company: payslip search on its own scope"
+        action: "search"
+        model: "hr.payslip"
+        as_user: "u_all_company"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 7
+
+      - step: "u_all_company: line search on all fixtures"
+        action: "search"
+        model: "hr.payslip_line"
+        as_user: "u_all_company"
+        domain:
+          [
+            [
+              "payslip_id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 7
+
+      - step: "u_all_company: line search on its own scope"
+        action: "search"
+        model: "hr.payslip_line"
+        as_user: "u_all_company"
+        domain:
+          [
+            [
+              "payslip_id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 7
+
+      - step: "u_all_company: input search on all fixtures"
+        action: "search"
+        model: "hr.payslip_input"
+        as_user: "u_all_company"
+        domain:
+          [
+            [
+              "payslip_id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 7
+
+      - step: "u_all_company: input search on its own scope"
+        action: "search"
+        model: "hr.payslip_input"
+        as_user: "u_all_company"
+        domain:
+          [
+            [
+              "payslip_id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 7
+
+      - step: "u_company: payslip search on all fixtures"
+        action: "search"
+        model: "hr.payslip"
+        as_user: "u_company"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 7
+
+      - step: "u_company: payslip search on its own scope"
+        action: "search"
+        model: "hr.payslip"
+        as_user: "u_company"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 7
+
+      - step: "u_company: line search on all fixtures"
+        action: "search"
+        model: "hr.payslip_line"
+        as_user: "u_company"
+        domain:
+          [
+            [
+              "payslip_id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 7
+
+      - step: "u_company: line search on its own scope"
+        action: "search"
+        model: "hr.payslip_line"
+        as_user: "u_company"
+        domain:
+          [
+            [
+              "payslip_id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 7
+
+      - step: "u_company: input search on all fixtures"
+        action: "search"
+        model: "hr.payslip_input"
+        as_user: "u_company"
+        domain:
+          [
+            [
+              "payslip_id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 7
+
+      - step: "u_company: input search on its own scope"
+        action: "search"
+        model: "hr.payslip_input"
+        as_user: "u_company"
+        domain:
+          [
+            [
+              "payslip_id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 7
+
+      - step: "u_direct: payslip search on all fixtures"
+        action: "search"
+        model: "hr.payslip"
+        as_user: "u_direct"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 1
+
+      - step: "u_direct: payslip search on its own scope"
+        action: "search"
+        model: "hr.payslip"
+        as_user: "u_direct"
+        domain: [["id", "in", ["REC: ps_sub.id"]]]
+        save_as: "found"
+        expect_count: 1
+
+      - step: "u_direct: line search on all fixtures"
+        action: "search"
+        model: "hr.payslip_line"
+        as_user: "u_direct"
+        domain:
+          [
+            [
+              "payslip_id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 1
+
+      - step: "u_direct: line search on its own scope"
+        action: "search"
+        model: "hr.payslip_line"
+        as_user: "u_direct"
+        domain: [["payslip_id", "in", ["REC: ps_sub.id"]]]
+        save_as: "found"
+        expect_count: 1
+
+      - step: "u_direct: input search on all fixtures"
+        action: "search"
+        model: "hr.payslip_input"
+        as_user: "u_direct"
+        domain:
+          [
+            [
+              "payslip_id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 1
+
+      - step: "u_direct: input search on its own scope"
+        action: "search"
+        model: "hr.payslip_input"
+        as_user: "u_direct"
+        domain: [["payslip_id", "in", ["REC: ps_sub.id"]]]
+        save_as: "found"
+        expect_count: 1
+
+      - step: "u_allsub: payslip search on all fixtures"
+        action: "search"
+        model: "hr.payslip"
+        as_user: "u_allsub"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 2
+
+      - step: "u_allsub: payslip search on its own scope"
+        action: "search"
+        model: "hr.payslip"
+        as_user: "u_allsub"
+        domain: [["id", "in", ["REC: ps_sub2.id", "REC: ps_subsub2.id"]]]
+        save_as: "found"
+        expect_count: 2
+
+      - step: "u_allsub: line search on all fixtures"
+        action: "search"
+        model: "hr.payslip_line"
+        as_user: "u_allsub"
+        domain:
+          [
+            [
+              "payslip_id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 2
+
+      - step: "u_allsub: line search on its own scope"
+        action: "search"
+        model: "hr.payslip_line"
+        as_user: "u_allsub"
+        domain: [["payslip_id", "in", ["REC: ps_sub2.id", "REC: ps_subsub2.id"]]]
+        save_as: "found"
+        expect_count: 2
+
+      - step: "u_allsub: input search on all fixtures"
+        action: "search"
+        model: "hr.payslip_input"
+        as_user: "u_allsub"
+        domain:
+          [
+            [
+              "payslip_id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 2
+
+      - step: "u_allsub: input search on its own scope"
+        action: "search"
+        model: "hr.payslip_input"
+        as_user: "u_allsub"
+        domain: [["payslip_id", "in", ["REC: ps_sub2.id", "REC: ps_subsub2.id"]]]
+        save_as: "found"
+        expect_count: 2
+
+      - step: "u_plain: payslip search on all fixtures"
+        action: "search"
+        model: "hr.payslip"
+        as_user: "u_plain"
+        domain:
+          [
+            [
+              "id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 2
+
+      - step: "u_plain: payslip search on its own scope"
+        action: "search"
+        model: "hr.payslip"
+        as_user: "u_plain"
+        domain: [["id", "in", ["REC: ps_plain.id", "REC: ps_resp.id"]]]
+        save_as: "found"
+        expect_count: 2
+
+      - step: "u_plain: line search on all fixtures"
+        action: "search"
+        model: "hr.payslip_line"
+        as_user: "u_plain"
+        domain:
+          [
+            [
+              "payslip_id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 2
+
+      - step: "u_plain: line search on its own scope"
+        action: "search"
+        model: "hr.payslip_line"
+        as_user: "u_plain"
+        domain: [["payslip_id", "in", ["REC: ps_plain.id", "REC: ps_resp.id"]]]
+        save_as: "found"
+        expect_count: 2
+
+      - step: "u_plain: input search on all fixtures"
+        action: "search"
+        model: "hr.payslip_input"
+        as_user: "u_plain"
+        domain:
+          [
+            [
+              "payslip_id",
+              "in",
+              [
+                "REC: ps_sub.id",
+                "REC: ps_subsub.id",
+                "REC: ps_other.id",
+                "REC: ps_plain.id",
+                "REC: ps_resp.id",
+                "REC: ps_sub2.id",
+                "REC: ps_subsub2.id",
+                "REC: ps_b.id",
+              ],
+            ],
+          ]
+        save_as: "found"
+        expect_count: 2
+
+      - step: "u_plain: input search on its own scope"
+        action: "search"
+        model: "hr.payslip_input"
+        as_user: "u_plain"
+        domain: [["payslip_id", "in", ["REC: ps_plain.id", "REC: ps_resp.id"]]]
+        save_as: "found"
+        expect_count: 2
+
+      - step: "u_portal: reads nothing on hr.payslip"
+        action: "search"
+        model: "hr.payslip"
+        as_user: "u_portal"
+        domain: []
+        save_as: "found"
+        expect_count: 0
+
+      - step: "u_portal: reads nothing on hr.payslip_line"
+        action: "search"
+        model: "hr.payslip_line"
+        as_user: "u_portal"
+        domain: []
+        save_as: "found"
+        expect_count: 0
+
+      - step: "u_portal: reads nothing on hr.payslip_input"
+        action: "search"
+        model: "hr.payslip_input"
+        as_user: "u_portal"
+        domain: []
+        save_as: "found"
+        expect_count: 0
+
+  - name: "HR Payslip ownership - payslip user creates and computes"
+    steps:
+      - step: "Get expense account type"
+        action: "ref"
+        xml_id: "account.data_account_type_expenses"
+        save_as: "expense_type"
+
+      - step: "Create journal"
+        action: "create"
+        model: "account.journal"
+        save_as: "journal"
+        values:
+          name: "Ownership Journal"
+          code: "OWNJ"
+          type: "general"
+
+      - step: "Create rule category"
+        action: "create"
+        model: "hr.salary_rule_category"
+        save_as: "category"
+        values:
+          name: "Ownership Category"
+          code: "OWNCAT"
+
+      - step: "Create salary rule"
+        action: "create"
+        model: "hr.salary_rule"
+        save_as: "rule"
+        values:
+          name: "Ownership Rule"
+          code: "OWNRULE"
+          category_id: "REC: category.id"
+          condition_python: "result = True"
+          amount_python: "result = 100.0"
+
+      - step: "Create salary structure"
+        action: "create"
+        model: "hr.salary_structure"
+        save_as: "structure"
+        values:
+          name: "Ownership Structure"
+          code: "OWNSTR"
+          rule_ids: ["REC: rule.id"]
+
+      - step: "Create payslip type"
+        action: "create"
+        model: "hr.payslip_type"
+        save_as: "payslip_type"
+        values:
+          name: "Ownership Type"
+          code: "OWNTYPE"
+          journal_id: "REC: journal.id"
+
+      - step: "Create input type"
+        action: "create"
+        model: "hr.payslip_input_type"
+        save_as: "input_type"
+        values:
+          name: "Ownership Input"
+          code: "OWNIN"
+
+      - step: "Create user Payroll User"
+        action: "create"
+        model: "res.users"
+        save_as: "u_payroll"
+        context:
+          no_reset_password: true
+        values:
+          name: "Payroll User"
+          login: "ssi_payslip_u_payroll"
+          company_id: "REC: company.id"
+          company_ids: [[6, 0, ["REC: company.id"]]]
+          groups_id:
+            [
+              [
+                6,
+                0,
+                [
+                  "REF: base.group_user",
+                  "REF: hr.group_hr_user",
+                  "REF: ssi_hr_payroll.hr_payslip_user_group",
+                ],
+              ],
+            ]
+
+      - step: "Create employee Payroll Fixture Employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "emp_k6"
+        values:
+          name: "Payroll Fixture Employee"
+          company_id: "REC: company.id"
+
+      - step: "Create payslip as payslip user"
+        action: "create"
+        model: "hr.payslip"
+        as_user: "u_payroll"
+        save_as: "ps_k6"
+        values:
+          employee_id: "REC: emp_k6.id"
+          type_id: "REC: payslip_type.id"
+          structure_id: "REC: structure.id"
+          journal_id: "REC: journal.id"
+          date_start: "2024-02-01"
+          date_end: "2024-02-29"
+          date: "2024-02-29"
+
+      - step: "Fill an input line as payslip user"
+        action: "create"
+        model: "hr.payslip_input"
+        as_user: "u_payroll"
+        save_as: "input_k6"
+        values:
+          payslip_id: "REC: ps_k6.id"
+          input_type_id: "REC: input_type.id"
+          amount: 50.0
+
+      - step: "Compute the payslip as payslip user"
+        action: "call"
+        target: "ps_k6"
+        method: "action_compute_payslip"
+        as_user: "u_payroll"
+        refresh: true
+        asserts:
+          line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1
+          input_line_ids:
+            type: "o2m"
+            check: "count"
+            expected_count: 1

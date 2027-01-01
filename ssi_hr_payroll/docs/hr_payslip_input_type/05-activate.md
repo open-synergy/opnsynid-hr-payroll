@@ -1,6 +1,6 @@
 # Activate Payslip Input Type
 
-> **Module:** ssi_hr_payroll\
+> **Module:** `ssi_hr_payroll`\
 > **Model:** `hr.payslip_input_type`\
 > **Menu:** Human Resource > Configuration > Payroll > Input Types\
 > **Actor:** user in group `Human Resource - Configurator / Payslip Input Type`\
@@ -17,7 +17,6 @@
 2. Enable the **Archived** filter in the search bar.
 3. Select one or more records to reactivate (check the checkbox).
 4. Click **Action** > **Unarchive**.
-5. Click **OK** to confirm.
 
 ## Post-Condition
 

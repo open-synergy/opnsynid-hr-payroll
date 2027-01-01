@@ -1,6 +1,6 @@
 # Create Salary Rule
 
-> **Module:** ssi_hr_payroll\
+> **Module:** `ssi_hr_payroll`\
 > **Model:** `hr.salary_rule`\
 > **Menu:** Human Resource > Configuration > Payroll > Salary Rules\
 > **Actor:** user in group `Human Resource - Configurator / Salary Rule`\
@@ -56,9 +56,11 @@
    - **Reconcile Credit Account**: Select the account used to reconcile the credit side.
    - **Reconcile Credit Move**: Enable it so the credit move line is marked to be
      reconciled.
-7. _(Optional)_ Fill in the **Input Types** tab. Repeat the following step as many times
-   as needed:
-   - Click **Add a line**, then select the payslip input type used by this salary rule.
+7. _(Optional)_ Fill in the **Input Types** tab. Repeat the following steps as many
+   times as needed:
+   - Click **Add a line**. A selection dialog opens.
+   - Pick the payslip input type used by this salary rule by clicking its row:
+     - **Name**: Click the row showing the name of the payslip input type.
 8. _(Optional)_ Review the **Children** tab. It lists the salary rules whose **Parent**
    is this record (field **Child Salary Rule**). The list is normally filled
    automatically when another salary rule selects this record as its **Parent**, so it

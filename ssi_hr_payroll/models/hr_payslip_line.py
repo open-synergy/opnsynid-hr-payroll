@@ -3,6 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl-3.0-standalone.html).
 
 from odoo import _, api, fields, models
+from odoo.osv import expression
 
 
 class HrPayslipLine(models.Model):
@@ -57,6 +58,52 @@ class HrPayslipLine(models.Model):
     quantity = fields.Float(
         string="Quantity",
     )
+
+    def name_get(self):
+        """Compose the display name from payslip and salary rule.
+
+        :return: list of ``(id, name)`` tuples, ``/`` for a missing part
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (
+                record.payslip_id.name or "/",
+                record.rule_id.name or "/",
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search by payslip name or salary rule name.
+
+        :param name: the text typed by the user
+        :param args: extra domain to combine with the search
+        :param operator: the domain operator applied to both names
+        :param limit: maximum number of records returned
+        :param name_get_uid: user used to check access rights
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [
+            "|",
+            ("payslip_id.name", operator, name),
+            ("rule_id.name", operator, name),
+        ]
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     @api.depends(
         "quantity",

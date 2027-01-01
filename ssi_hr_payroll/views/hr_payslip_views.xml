@@ -124,7 +124,6 @@
                 <field name="type_id" />
                 <field name="structure_id" />
                 <field name="rule_ids" widget="many2many_tags" invisible="1" />
-                <field name="journal_id" />
                 <field
                         name="allowed_analytic_account_ids"
                         widget="many2many_tags"
@@ -210,8 +209,9 @@
                             domain="[('id','in',allowed_deduction_move_line_ids)]"
                         />
                 </page>
-                <page name="page_accounting" string="Accounting">
+                <page name="accounting" string="Accounting">
                     <group name="grp_accounting" colspan="4" cols="2">
+                        <field name="journal_id" />
                         <field
                                 name="debit_account_2b_reconciled_ids"
                                 widget="many2many_tags"

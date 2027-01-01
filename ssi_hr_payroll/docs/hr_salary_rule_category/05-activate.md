@@ -1,6 +1,6 @@
 # Activate Salary Rule Category
 
-> **Module:** ssi_hr_payroll\
+> **Module:** `ssi_hr_payroll`\
 > **Model:** `hr.salary_rule_category`\
 > **Menu:** Human Resource > Configuration > Payroll > Salary Rule Categories\
 > **Actor:** user in group `Human Resource - Configurator / Salary Rule Category`\
@@ -17,7 +17,6 @@
 2. Enable the **Archived** filter in the search bar.
 3. Select one or more records to reactivate (check the checkbox).
 4. Click **Action** > **Unarchive**.
-5. Click **OK** to confirm.
 
 ## Post-Condition
 

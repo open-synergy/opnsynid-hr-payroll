@@ -1,6 +1,6 @@
 # Reload Policy Template of Employee Payslip
 
-> **Module:** ssi_hr_payroll\
+> **Module:** `ssi_hr_payroll`\
 > **Model:** `hr.payslip`\
 > **Menu:** Human Resource > Payroll > Payslips\
 > **Actor:** administrator — user in group `Administration / Settings` (`base.group_system`)\

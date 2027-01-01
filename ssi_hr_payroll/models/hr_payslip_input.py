@@ -4,6 +4,7 @@
 # pylint: disable=duplicate-code
 
 from odoo import api, fields, models
+from odoo.osv import expression
 
 
 class HrPayslipInput(models.Model):  # pylint: disable=too-few-public-methods
@@ -36,6 +37,52 @@ class HrPayslipInput(models.Model):  # pylint: disable=too-few-public-methods
         required=True,
         default=0.0,
     )
+
+    def name_get(self):
+        """Compose the display name from payslip and input type.
+
+        :return: list of ``(id, name)`` tuples, ``/`` for a missing part
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (
+                record.payslip_id.name or "/",
+                record.input_type_id.name or "/",
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search by payslip name or input type name.
+
+        :param name: the text typed by the user
+        :param args: extra domain to combine with the search
+        :param operator: the domain operator applied to both names
+        :param limit: maximum number of records returned
+        :param name_get_uid: user used to check access rights
+        :return: ids of the matching records
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [
+            "|",
+            ("payslip_id.name", operator, name),
+            ("input_type_id.name", operator, name),
+        ]
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     @api.onchange("input_type_id")
     def onchange_amount(self):
